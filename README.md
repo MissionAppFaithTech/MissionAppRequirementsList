@@ -64,20 +64,20 @@ Abaixo está a cópia consolidada do sumário apresentado no documento de requis
 8.  **Postagens** (Criação, edição e exclusão de posts com texto, imagens e vídeos).
 9.  **Projetos de Impacto** (Criação e gerenciamento de projetos com metas e status).
 10. **Perfil do Missionário** (Visão pública do perfil ministerial e cabeçalho editável).
-11. **Perfil do Apoiador** (Visão do perfil com projetos seguidos e postagens favoritadas).
+11. **Perfil do Apoiador** (Visão do perfil com aba Explorar; o feed fica na Página Inicial).
 12. **Área de Doações** (Configuração de meios de doação pelo missionário e fluxos de contribuição externa).
 13. **Campanhas de Divulgação** (Cadastro de campanhas Default e da Igreja Perseguida, página própria, Página de Campanhas com Campanha em Destaque e agência parceira opcional).
 14. **Seção (ou Aba) de Projetos de Impacto** (Aba de descoberta de novos projetos, priorizando os projetos em campanha).
 15. **Configurações de Conta** (Atualização de dados cadastrais, e-mail, senha e dados eclesiásticos sem restrição de prazo).
 16. **Sistema de Denúncias** (Fluxo de denúncias de posts, projetos ou perfis impróprios).
 17. **Administração do Sistema** (Gerenciamento global de aprovações, denúncias e provisionamento de administradores).
-18. **Painel Administrativo** (Aprovação, campanhas e personas, denúncias, avaliadores, organizações, conteúdos, página inicial, indicadores e histórico de alterações).
+18. **Painel Administrativo** (Layout obrigatório do mockup, Visão Geral com indicadores, usuários, conteúdos, mobilizações, Igreja Perseguida, moderação, configurações e histórico de alterações).
 19. **Histórico de Campanhas** (Registro textual e consulta do histórico de campanhas e projetos associados).
 20. **Papéis e Privilégios do Avaliador** (Funções administrativas no painel atribuídas a usuários comuns ou missionários).
-21. **Campanhas da Igreja Perseguida e Personas** (Vínculo obrigatório com agência parceira verificada, personas anonimizadas, retirada emergencial e expurgo).
+21. **Campanhas da Igreja Perseguida e Personas** (Vínculo obrigatório com agência parceira verificada, personas anonimizadas em cards empilhados com página própria, retirada emergencial e expurgo).
 22. **Conteúdos** (Entidade central para artigos, vídeos, materiais, eventos, treinamentos, cartas, relatórios e pedidos de oração).
 23. **Área da Igreja Perseguida** (Área dedicada com conteúdos classificados e campanhas da Igreja Perseguida).
-24. **Página Inicial Administrável** (Seções configuráveis pelo painel, incluindo o feed como seção).
+24. **Página Inicial Administrável** (Tela de entrada após o login e pelo botão "Conhecer a plataforma"; seções configuráveis e feed fixo no final).
 25. **Agências Missionárias e Organizações** (Organizações sem login e status de Agência Parceira Verificada).
 
 ### 🔒 Requisitos Não Funcionais (RNF)
