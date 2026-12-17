@@ -86,11 +86,58 @@ test.describe('mobile', () => {
     await expectAnchorAtTop(page, 'rnf-1');
   });
 
+  test('the summary drawer is not covered by the top bar', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: 'Abrir sumário' }).click();
+    const first = page.getByRole('navigation', { name: 'Sumário dos requisitos' }).getByRole('link', { name: /RF 1\b/ }).first();
+    await expect(first).toBeVisible();
+    // The element actually on top at the link's center must be the link itself (not the app bar).
+    const onTop = await first.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!hit && el.contains(hit);
+    });
+    expect(onTop).toBe(true);
+    await expect(page.getByRole('button', { name: 'Fechar sumário' })).toBeVisible();
+  });
+
+  test('the copy-link button flows right after the end of the title', async ({ page }) => {
+    await page.goto('/#rf-21-4-4');
+    await page.waitForLoadState('networkidle');
+    const heading = page.locator('#rf-21-4-4');
+    const geometry = await heading.evaluate((el) => {
+      // Last line box of the title's text (text nodes only, so the button's own box is not counted).
+      const title = el.querySelector('[data-heading-title]')!;
+      const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      let lastText: Text | null = null;
+      while (walker.nextNode()) if (walker.currentNode.textContent?.trim()) lastText = walker.currentNode as Text;
+      const range = document.createRange();
+      range.selectNodeContents(lastText!);
+      const lines = [...range.getClientRects()];
+      const last = lines[lines.length - 1];
+      const button = el.querySelector('button')!.getBoundingClientRect();
+      return { lastTop: last.top, lastBottom: last.bottom, lastRight: last.right, buttonCenter: button.top + button.height / 2, buttonLeft: button.left };
+    });
+    expect(geometry.buttonCenter).toBeGreaterThanOrEqual(geometry.lastTop - 4);
+    expect(geometry.buttonCenter).toBeLessThanOrEqual(geometry.lastBottom + 4);
+    expect(geometry.buttonLeft).toBeGreaterThanOrEqual(geometry.lastRight - 2);
+  });
+
   test('the page never scrolls horizontally', async ({ page }) => {
     await page.goto('/');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
+});
+
+test('the intro links are labeled buttons that open in a new tab', async ({ page }) => {
+  await page.goto('/');
+  for (const name of ['GitHub', 'Design no Figma', 'Checklist de implementação']) {
+    const link = page.getByRole('link', { name: new RegExp(`^${name}.*nova aba`) });
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link.locator('svg').first()).toBeVisible();
+  }
 });
 
 test('back to top appears after scrolling and returns to the top', async ({ page }) => {

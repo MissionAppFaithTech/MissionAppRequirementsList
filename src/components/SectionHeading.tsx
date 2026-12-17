@@ -16,9 +16,15 @@ const SIZES = {
   h6: { xs: '0.95rem', md: '1rem' },
 } as const;
 
-/** Numbered heading: code chip, title and a "copy link" button for its anchor. */
+/**
+ * Numbered heading that flows like text: code chip, title, then the "copy link" button glued to the
+ * title's last word, so on narrow screens the button never wraps onto a line of its own.
+ */
 export default function SectionHeading({ as, id, code, title }: Props) {
   const [copied, setCopied] = useState(false);
+  const words = title.split(' ');
+  const lastWord = words.pop() ?? '';
+  const head = words.length ? `${words.join(' ')} ` : '';
 
   const copy = async () => {
     const url = `${window.location.origin}${window.location.pathname}#${id}`;
@@ -35,18 +41,13 @@ export default function SectionHeading({ as, id, code, title }: Props) {
     <Box
       component={as}
       id={id}
-      data-spy-section={as === 'h3' ? undefined : 'true'}
       sx={{
         scrollMarginTop: { xs: 80, md: 96 },
-        display: 'flex',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: 1,
         mt: as === 'h3' ? { xs: 5, md: 7 } : { xs: 3.5, md: 4 },
         mb: 1.5,
         fontSize: SIZES[as],
         fontWeight: as === 'h3' ? 700 : 600,
-        lineHeight: 1.3,
+        lineHeight: 1.35,
         color: 'text.primary',
         '&:hover .copy-link, & .copy-link:focus-visible': { opacity: 1 },
       }}
@@ -54,11 +55,15 @@ export default function SectionHeading({ as, id, code, title }: Props) {
       <Box
         component="span"
         sx={{
+          display: 'inline-block',
+          mr: 1,
+          verticalAlign: '0.1em',
           fontSize: '0.75em',
           fontWeight: 700,
+          lineHeight: 1.4,
           letterSpacing: '0.02em',
           px: 1,
-          py: 0.25,
+          py: 0.1,
           borderRadius: '6px',
           bgcolor: 'var(--mui-palette-accent-main)',
           color: 'var(--mui-palette-accent-contrastText)',
@@ -68,20 +73,33 @@ export default function SectionHeading({ as, id, code, title }: Props) {
       >
         {code}
       </Box>
-      <Box component="span" sx={{ minWidth: 0 }}>
-        {title}
-      </Box>
-      <Tooltip title={copied ? 'Link copiado' : 'Copiar link'}>
-        <IconButton
-          className="copy-link"
-          aria-label={copied ? `Link de ${code} copiado` : `Copiar link de ${code}`}
-          onClick={copy}
-          size="small"
-          sx={{ opacity: { xs: 0.7, md: 0 }, transition: 'opacity 120ms', minWidth: 44, minHeight: 44 }}
-        >
-          {copied ? <CheckIcon fontSize="small" /> : <LinkIcon fontSize="small" />}
-        </IconButton>
-      </Tooltip>
+      <span data-heading-title>
+        {head}
+        <Box component="span" sx={{ whiteSpace: 'nowrap' }}>
+          {lastWord}
+          <Tooltip title={copied ? 'Link copiado' : 'Copiar link'}>
+            <IconButton
+              className="copy-link"
+              aria-label={copied ? `Link de ${code} copiado` : `Copiar link de ${code}`}
+              onClick={copy}
+              size="small"
+              sx={{
+                // 44px touch target that does not stretch the line: negative block margins absorb it.
+                width: 44,
+                height: 44,
+                my: '-12px',
+                ml: 0.25,
+                verticalAlign: 'middle',
+                opacity: { xs: 0.75, md: 0 },
+                transition: 'opacity 120ms',
+                color: 'text.secondary',
+              }}
+            >
+              {copied ? <CheckIcon sx={{ fontSize: '1.1rem' }} /> : <LinkIcon sx={{ fontSize: '1.1rem' }} />}
+            </IconButton>
+          </Tooltip>
+        </Box>
+      </span>
     </Box>
   );
 }

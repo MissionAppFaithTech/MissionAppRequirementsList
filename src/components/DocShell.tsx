@@ -13,6 +13,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import Zoom from '@mui/material/Zoom';
 import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
 import SearchIcon from '@mui/icons-material/Search';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import ThemeToggle from './ThemeToggle';
@@ -200,7 +201,6 @@ export default function DocShell({ groups, index, children }: Props) {
           color: 'text.primary',
           borderBottom: 1,
           borderColor: 'divider',
-          zIndex: (t) => t.zIndex.drawer + 1,
         }}
       >
         <Toolbar sx={{ gap: { xs: 0.5, sm: 1.5 }, px: { xs: 1, sm: 2 } }}>
@@ -272,6 +272,27 @@ export default function DocShell({ groups, index, children }: Props) {
         sx={{ display: { md: 'none' } }}
         slotProps={{ paper: { sx: { width: { xs: '85vw', sm: SIDEBAR_WIDTH }, maxWidth: SIDEBAR_WIDTH } } }}
       >
+        <Box
+          sx={{
+            position: 'sticky',
+            top: 0,
+            zIndex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.25,
+            minHeight: HEADER_HEIGHT,
+            px: 2,
+            bgcolor: 'background.paper',
+            borderBottom: 1,
+            borderColor: 'divider',
+          }}
+        >
+          <Image src="/img/MissionAppLogo.png" alt="" width={32} height={32} style={{ borderRadius: 8 }} />
+          <Typography sx={{ flex: 1, fontWeight: 700 }}>Sumário</Typography>
+          <IconButton aria-label="Fechar sumário" onClick={() => setDrawerOpen(false)} sx={{ minWidth: 44, minHeight: 44 }}>
+            <CloseIcon />
+          </IconButton>
+        </Box>
         {sidebar}
       </Drawer>
 

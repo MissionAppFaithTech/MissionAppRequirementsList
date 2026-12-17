@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import DocShell from '@/components/DocShell';
 import SectionHeading from '@/components/SectionHeading';
+import IntroLinks from '@/components/IntroLinks';
 import type { NavGroup } from '@/components/types';
 import { flattenSections, loadRequirements, type Requirement } from '@/lib/requirements';
 import { buildSearchIndex } from '@/lib/search';
@@ -45,15 +46,10 @@ export default function Page() {
           Plataforma para conscientizar Igrejas do trabalho missionário realizado ao redor do mundo através de Campanhas
           Missionárias recorrentes.
         </Typography>
-        <Box sx={{ mt: 2.5, display: 'flex', flexWrap: 'wrap', gap: 2, fontSize: '0.95rem' }}>
-          <a href="https://github.com/MissionAppFaithTech" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.figma.com/design/uMAwJPYKaEoN7ScjAmgZ6O/Mission-app?node-id=902-4759&p=f&t=JOHO8mUWnhJbfhKs-0" target="_blank" rel="noopener noreferrer">
-            Design no Figma
-          </a>
-          <a href="https://mission-app-requirements-checklist.vercel.app/" target="_blank" rel="noopener noreferrer">Checklist de implementação</a>
-        </Box>
-        <Typography sx={{ mt: 2, fontSize: '0.85rem', color: 'text.secondary' }}>
-          Dica: pressione <kbd>Ctrl</kbd> + <kbd>K</kbd> ou <kbd>/</kbd> para buscar em todo o texto.
+        <IntroLinks />
+        <Typography sx={{ mt: 2.5, fontSize: '0.85rem', color: 'text.secondary', display: { xs: 'none', sm: 'block' } }}>
+          Dica: pressione <kbd className="kbd">Ctrl</kbd> + <kbd className="kbd">K</kbd> ou <kbd className="kbd">/</kbd> para
+          buscar em todo o texto.
         </Typography>
       </Box>
 
