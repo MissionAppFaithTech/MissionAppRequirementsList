@@ -1,9 +1,12 @@
-name: Deploy GitHub Pages
+name: Redirect GitHub Pages to Vercel
 
 on:
   push:
     branches:
       - main
+    paths:
+      - pages-redirect/**
+      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:
@@ -32,7 +35,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          # The site now lives on Vercel; GitHub Pages only serves a redirect that keeps the #anchor.
+          path: pages-redirect
 
       - name: Deploy to GitHub Pages
         id: deployment
