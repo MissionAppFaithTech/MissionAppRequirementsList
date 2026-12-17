@@ -166,6 +166,8 @@
       <strong>RF 21</strong>)</li>
     <li>Área de Conteúdos (conforme <strong>RF 22</strong>)</li>
     <li>Área da Igreja Perseguida (conforme <strong>RF 23</strong>)</li>
+    <li>Páginas de Personas de campanhas da Igreja Perseguida publicadas
+      (conforme <strong>RF 21.4.5</strong>)</li>
   </ul>
   <p>Ações de interação sobre essas rotas (como curtir um Conteúdo ou
     marcar "Estou orando") continuam exigindo autenticação, conforme
@@ -441,9 +443,12 @@
     missionário:</p>
   <ul>
     <li><strong>Feed Pessoal:</strong> Visualização cronológica de suas
-      próprias postagens.</li>
+      próprias postagens, exibida na aba "Postagens" do seu perfil
+      (<strong>RF 10.4</strong>).</li>
     <li><strong>Feed de Amigos/Conexões:</strong> Visualização das
-      postagens realizadas pelos usuários que ele segue.</li>
+      postagens realizadas pelos usuários que ele segue, exibida no final
+      da Página Inicial Administrável, que é a tela de entrada do
+      missionário após o login (<strong>RF 24.3</strong>).</li>
   </ul>
   <h4><strong>4.5 Ferramentas de Busca e Descoberta do Missionário
       (RF 4.5)</strong></h4>
@@ -475,10 +480,15 @@
     apoiadores; a rede de conexões é focada no relacionamento Apoiador
     -&gt; Missionário.</p>
   <h4><strong>5.3 Consumo de Conteúdo e Feed do Apoiador (RF 5.3)</strong></h4>
-  <h5><strong>5.3.1 Aba Feed (RF 5.3.1)</strong></h5>
+  <h5><strong>5.3.1 Feed na Página Inicial (RF 5.3.1)</strong></h5>
   <p>O usuário tem acesso a um feed personalizado que agrega
     cronologicamente as postagens e atualizações exclusivas dos
     missionários que ele segue.</p>
+  <p>O feed é exibido no final da Página Inicial Administrável
+    (<strong>RF 24</strong>), que é a tela que o apoiador vê ao fazer
+    login: primeiro as seções organizadas pelo administrador ou avaliador
+    e, por último, o feed (<strong>RF 24.3</strong>). O feed não é mais
+    uma aba do perfil do apoiador (<strong>RF 11.4</strong>).</p>
   <h4><strong>5.4 Ferramentas de Descoberta e Recomendação do
       Apoiador (RF 5.4)</strong></h4>
   <h5><strong>5.4.1 Aba Projetos de Impacto (RF 5.4.1)</strong></h5>
@@ -520,9 +530,9 @@
   <p>A barra de navegação deve conter os seguintes atalhos:</p>
   <h5><strong>6.2.1 Home (RF 6.2.1)</strong></h5>
   <p>Redireciona o usuário para a Página Inicial Administrável
-    (<strong>RF 24</strong>), na qual o seu feed principal (postagens dos
-    missionários seguidos) é exibido como a seção "Últimas
-    Postagens".</p>
+    (<strong>RF 24</strong>), que também é a tela exibida logo após o
+    login. O seu feed principal (postagens dos missionários seguidos) é
+    exibido no final dessa página (<strong>RF 24.3</strong>).</p>
   <h5><strong>6.2.2 Pesquisar (RF 6.2.2)</strong></h5>
   <p>Acesso à funcionalidade de busca de missionários e projetos.</p>
   <h5><strong>6.2.3 Projetos (RF 6.2.3)</strong></h5>
@@ -554,6 +564,9 @@
   <p>Os atalhos "Conteúdos" (RF 6.2.6) e "Igreja Perseguida" (RF 6.2.7)
     também devem ser exibidos aos visitantes, por se tratarem de rotas
     públicas (<strong>RF 1.4</strong>).</p>
+  <p>A landing page deve possuir o botão <strong>"Conhecer a
+    plataforma"</strong>, que leva o visitante à Página Inicial
+    Administrável (<strong>RF 24.4</strong>).</p>
   <h3 id="rf-7"><strong>7. Busca e Filtragem</strong></h3>
   <h4><strong>7.1 Acesso à Busca (RF 7.1)</strong></h4>
   <p>O sistema deve permitir iniciar uma pesquisa através de um ícone
@@ -577,9 +590,9 @@
     campanha encontrado.</p>
   <ul>
     <li>Um resultado de Conteúdo leva à página do Conteúdo.</li>
-    <li>Um resultado de Persona leva à página da campanha da Igreja
-      Perseguida à qual a Persona pertence, pois a Persona não possui
-      página nem perfil próprio (<strong>RF 21.4</strong>).</li>
+    <li>Um resultado de Persona leva à página da Persona
+      (<strong>RF 21.4.5</strong>), que é sempre exibida vinculada à
+      campanha da Igreja Perseguida à qual pertence.</li>
     <li>Conteúdos e Personas retirados do ar ou expurgados
       (<strong>RF 21.6</strong>) não devem aparecer nos resultados.</li>
   </ul>
@@ -938,13 +951,15 @@
     barra de navegação para alternar o conteúdo exibido na parte
     inferior da tela. As abas devem ser:</p>
   <ul>
-    <li><strong>Feed:</strong> Exibe o feed de publicações dos missionários
-      que o apoiador segue.</li>
     <li><strong>Explorar:</strong> Exibe a seção de exploração de novos
       Projetos de Impacto, conforme descrito no <strong>Requisito 14</strong>.</li>
     <li><em>Comportamento:</em> A aba ativa deve possuir um destaque
       visual (ex: sublinhado ou cor diferente).</li>
   </ul>
+  <p>O perfil do apoiador <strong>não</strong> possui aba "Feed": o feed
+    de publicações dos missionários que o apoiador segue é exibido no
+    final da Página Inicial Administrável (<strong>RF 5.3.1</strong> e
+    <strong>RF 24.3</strong>).</p>
   <h4><strong>11.5 Edição do Cabeçalho e Perfil (RF 11.5)</strong></h4>
   <p>Ao clicar no botão "Editar" (visível apenas para o dono do
     perfil), o sistema deve redirecionar para um formulário de edição
@@ -1159,8 +1174,10 @@
       Impacto associados, no formato de cards descrito no
       <strong>Requisito 14.2</strong>, cada um com acesso direto à sua
       página individual;</li>
-    <li><strong>(Campanha da Igreja Perseguida)</strong> Personas da
-      campanha, conforme <strong>RF 21.4</strong>.</li>
+    <li><strong>(Campanha da Igreja Perseguida)</strong> Cards das
+      Personas da campanha empilhados verticalmente, cada um levando à
+      página da Persona, conforme <strong>RF 21.4.4</strong> e
+      <strong>RF 21.4.5</strong>.</li>
   </ul>
   <h4>13.4 Relação com a Seção de Exploração de Projetos de
     Impacto (RF 13.4)</h4>
@@ -1549,13 +1566,29 @@
     Administrador, conforme <strong>RF 18.6</strong> e <strong>RF
       20.6</strong>.</p>
   <h3 id="rf-18"><strong>18. Painel Administrativo</strong></h3>
+  <p>O Painel Administrativo deve seguir <strong>obrigatoriamente</strong>
+    o layout da Figura 18: menu lateral fixo à esquerda, barra superior e
+    a Visão Geral como tela inicial. A estrutura do menu e as diferenças
+    em relação ao mockup estão descritas no <strong>RF 18.12</strong>; o
+    conteúdo da Visão Geral, no <strong>RF 18.10</strong>.</p>
+  <figure>
+    <img src="img/PainelAdministrativoVisaoGeral.webp"
+      alt="Layout do Painel Administrativo: menu lateral, banner de boas-vindas, cartões de indicadores, conteúdos em destaque, atividades recentes e atalhos para os módulos">
+    <figcaption>Figura 18: Layout obrigatório do Painel Administrativo
+      (documento de visão do Mission App). Não fazem parte do painel: o
+      módulo "Reconhecimento", o sino de notificações e o card "Dica do
+      dia". Os cartões de indicadores seguem o <strong>RF
+      18.10</strong>.</figcaption>
+  </figure>
   <h4><strong>18.1 Listagem de Solicitações Pendentes (RF
       18.1)</strong></h4>
   <p>Ao acessar o Painel Administrativo (seja como Administrador ou como
     usuário com cargo de Avaliador), a aba padrão de visualização deve ser
-    o Painel de Aprovação. Esta interface deve exibir uma listagem
-    (paginada) de todos os registros de missionários que possuem o status
-    ou identificador de "pendente" no sistema.</p>
+    a <strong>Visão Geral</strong> (<strong>RF 18.10</strong>). O Painel
+    de Aprovação fica no menu Usuários &gt; Missionários (<strong>RF
+    18.13</strong>) e deve exibir uma listagem (paginada) de todos os
+    registros de missionários que possuem o status ou identificador de
+    "pendente" no sistema.</p>
   <h4><strong>18.2 Interface de Aprovação (RF 18.2)</strong></h4>
   <p>Para cada item da listagem (representado visualmente como um
     <em>card</em> ou linha de tabela), o sistema deve apresentar:
@@ -1734,53 +1767,79 @@
     <li>Listar (paginado) os Conteúdos com título, tipo, status,
       classificação Igreja Perseguida, indicação de destaque e data de
       publicação, com filtros por tipo, status e classificação;</li>
+    <li>Buscar Conteúdos pelo título;</li>
     <li>Criar e editar Conteúdos de qualquer tipo (<strong>RF
-      22.2</strong>), incluindo imagem de capa;</li>
+      22.2</strong>) pelo formulário de conteúdo (<strong>RF
+      22.8</strong>): escrever artigos, cartas e relatórios no editor de
+      texto rico, inserir links e cadastrar vídeos, materiais, eventos,
+      treinamentos e pedidos de oração;</li>
+    <li>Pré-visualizar o Conteúdo como ele será exibido antes de
+      publicar;</li>
+    <li>Excluir qualquer Conteúdo, em qualquer status, conforme
+      <strong>RF 22.8.6</strong>;</li>
     <li>Salvar como rascunho, agendar publicação, publicar e arquivar
       (<strong>RF 22.4</strong>);</li>
-    <li>Marcar ou desmarcar um Conteúdo como "em destaque";</li>
+    <li>Ver se um Conteúdo está "em destaque" (selecionado em alguma
+      seção Destaques da Página Inicial, <strong>RF 24.2</strong>);</li>
     <li>Classificar um Conteúdo como Igreja Perseguida
       (<code>isPersecutedChurch</code>), conforme <strong>RF 23</strong>;</li>
     <li>Retirar do ar imediatamente e expurgar um Conteúdo classificado
       como Igreja Perseguida (<strong>RF 23.4</strong>).</li>
   </ul>
   <h4><strong>18.9 Gerenciamento da Página Inicial (RF 18.9)</strong></h4>
-  <p>O painel administrativo deve possuir uma aba "Página Inicial" na
-    qual o administrador ou o avaliador pode criar, editar, ativar,
-    desativar, excluir e reordenar as seções da Página Inicial
+  <p>O painel administrativo deve possuir, em Configurações, a aba
+    "Página Inicial", na qual o administrador ou o avaliador edita a
+    Página Inicial que apoiadores, missionários e visitantes veem
     (<strong>RF 24</strong>), sem necessidade de alteração de código ou
-    novo deploy. Na seção "Conteúdos em Destaque", deve ser possível
-    escolher quais Conteúdos aparecem e em que ordem.</p>
-  <h4><strong>18.10 Visão Geral e Indicadores (RF 18.10)</strong></h4>
-  <p>O painel administrativo deve possuir uma aba "Visão Geral",
-    exibida ao administrador e ao avaliador, com cartões de
-    indicadores. Cada cartão apresenta:</p>
+    novo deploy. Nela é possível:</p>
   <ul>
-    <li>O total atual do indicador;</li>
-    <li>A variação percentual dos <strong>últimos 30 dias</strong> em
-      relação aos <strong>30 dias anteriores</strong>;</li>
-    <li>Um gráfico de tendência (sparkline) dos últimos 30 dias.</li>
+    <li>Criar, editar, ativar, desativar, excluir e reordenar seções
+      (<strong>RF 24.2</strong>);</li>
+    <li>Definir, para cada seção, o tipo de conteúdo, o título, o modo
+      (Automático ou Manual) e a quantidade de itens;</li>
+    <li>Na seção "Destaques", escolher livremente quais Conteúdos
+      aparecem e em que ordem;</li>
+    <li>Pré-visualizar, publicar as alterações e restaurar a versão
+      anterior (<strong>RF 24.5</strong>).</li>
   </ul>
-  <p>Indicadores obrigatórios:</p>
+  <p>O feed de postagens não é uma seção configurável: ele é sempre
+    exibido no final da página (<strong>RF 24.3</strong>).</p>
+  <h4><strong>18.10 Visão Geral e Indicadores (RF 18.10)</strong></h4>
+  <p>O painel administrativo deve possuir uma aba "Visão Geral", tela
+    inicial do painel para o administrador e o avaliador, com os
+    seguintes blocos, na disposição da Figura 18:</p>
+  <h5><strong>18.10.1 Banner de Boas-vindas (RF 18.10.1)</strong></h5>
+  <p>Saudação com o nome do usuário logado ("Bem-vindo(a),
+    {nome}!"), texto de apoio e o botão "Ver estatísticas detalhadas"
+    (<strong>RF 18.10.3</strong>).</p>
+  <h5><strong>18.10.2 Cartões de Indicadores (RF 18.10.2)</strong></h5>
+  <p>Três cartões, cada um com o total atual, a variação percentual dos
+    <strong>últimos 30 dias</strong> em relação aos <strong>30 dias
+    anteriores</strong> e um gráfico de tendência (sparkline) dos últimos
+    30 dias:</p>
   <ul>
     <li>Usuários ativos;</li>
-    <li>Missionários cadastrados;</li>
     <li>Conteúdos publicados;</li>
-    <li>Campanhas ativas (publicadas e dentro do período);</li>
-    <li>Marcações "Estou orando" em Pedidos de Oração (<strong>RF
-      22.6.3</strong>).</li>
+    <li>Missionários cadastrados.</li>
   </ul>
-  <p>A aba deve exibir também as atividades recentes, a partir do
+  <h5><strong>18.10.3 Estatísticas Detalhadas (RF 18.10.3)</strong></h5>
+  <p>O botão "Ver estatísticas detalhadas" abre uma página com gráficos
+    ampliados dos mesmos três indicadores, sempre referentes aos últimos
+    30 dias, com o valor de cada dia.</p>
+  <h5><strong>18.10.4 Conteúdos em Destaque (RF 18.10.4)</strong></h5>
+  <p>Exibe os Conteúdos "em destaque" (<strong>RF 22.4</strong>), com
+    capa, título, tipo e data de publicação, e o link
+    "Ver todos", que abre a aba Conteúdos (<strong>RF 18.8</strong>).</p>
+  <h5><strong>18.10.5 Atividades Recentes (RF 18.10.5)</strong></h5>
+  <p>Exibe as ações administrativas mais recentes do Histórico de
+    Alterações (<strong>RF 20.7</strong>), com o tipo da ação, há quanto
+    tempo ocorreu e a entidade afetada, e o link "Ver todas", que abre o
     Histórico de Alterações (<strong>RF 18.11</strong>).</p>
-  <figure>
-    <img src="img/PainelAdministrativoVisaoGeral.webp"
-      alt="Mockup da Visão Geral do Painel Administrativo com cartões de indicadores, conteúdos em destaque e atividades recentes">
-    <figcaption>Figura 18.10: Mockup de referência da Visão Geral do
-      Painel Administrativo (documento de visão do Mission App). Itens do
-      mockup não especificados neste documento (por exemplo, o módulo
-      "Reconhecimento" e a "Dica do dia") não fazem parte do escopo
-      atual.</figcaption>
-  </figure>
+  <h5><strong>18.10.6 Atalhos para os Módulos (RF 18.10.6)</strong></h5>
+  <p>Bloco "Gerencie os principais módulos" com atalhos para:
+    Conteúdos (Artigos, Vídeos, Treinamentos), Usuários (Missionários e
+    Apoiadores), Mobilizações (Campanhas e Pedidos de oração) e Igreja
+    Perseguida (Cartas e Pedidos).</p>
   <h4><strong>18.11 Histórico de Alterações (RF 18.11)</strong></h4>
   <p>O painel administrativo deve possuir uma aba "Histórico de
     Alterações", acessível ao administrador e ao avaliador, que exibe o
@@ -1794,6 +1853,69 @@
   </ul>
   <p>O histórico é somente leitura: nenhuma entrada pode ser editada ou
     excluída pela interface.</p>
+  <h4><strong>18.12 Layout e Menu Lateral (RF 18.12)</strong></h4>
+  <p>O painel segue o layout da Figura 18, com:</p>
+  <ul>
+    <li><strong>Barra superior:</strong> campo de busca e identificação do
+      usuário logado (foto, nome e papel: Administrador ou Avaliador);</li>
+    <li><strong>Menu lateral</strong> com a marca do Mission App e os
+      itens abaixo, nesta ordem:</li>
+  </ul>
+  <ol>
+    <li><strong>Visão geral</strong> — <strong>RF 18.10</strong> (tela
+      inicial do painel);</li>
+    <li><strong>Conteúdos</strong> — <strong>RF 18.8</strong>, com os
+      subitens Artigos, Vídeos, Treinamentos e Materiais (atalhos para a
+      lista filtrada por tipo). Os demais tipos (Eventos, Cartas,
+      Relatórios e Pedidos de oração) ficam na lista geral de
+      Conteúdos;</li>
+    <li><strong>Usuários</strong> — subitens Missionários, Apoiadores e
+      Organizações (<strong>RF 18.13</strong> e <strong>RF
+      18.7</strong>);</li>
+    <li><strong>Mobilizações</strong> — subitens Campanhas
+      (<strong>RF 18.4</strong>) e Pedidos de oração (lista de Conteúdos
+      do tipo PRAYER_REQUEST, <strong>RF 18.8</strong>);</li>
+    <li><strong>Igreja Perseguida</strong> — <strong>RF 18.14</strong>;</li>
+    <li><strong>Moderação</strong> — denúncias e reativação de contas
+      (<strong>RF 18.5</strong>);</li>
+    <li><strong>Configurações</strong> — Página Inicial (<strong>RF
+      18.9</strong>) e Avaliadores (<strong>RF 18.6</strong>, exibido
+      somente para o Administrador, conforme <strong>RF
+      20.6</strong>).</li>
+  </ol>
+  <p>O Histórico de Alterações (<strong>RF 18.11</strong>) é acessado
+    pelo link "Ver todas" das Atividades Recentes (<strong>RF
+    18.10.5</strong>).</p>
+  <p>Não fazem parte do painel, embora apareçam no mockup: o módulo
+    "Reconhecimento (Missionários Verificados)", o sino de notificações e
+    o card "Dica do dia".</p>
+  <h4><strong>18.13 Usuários: Missionários e Apoiadores (RF
+      18.13)</strong></h4>
+  <ul>
+    <li><strong>Missionários:</strong> lista paginada e busca de todos os
+      missionários, com uma aba de solicitações pendentes que contém o
+      Painel de Aprovação (<strong>RF 18.1</strong> a <strong>RF
+      18.3</strong>).</li>
+    <li><strong>Apoiadores:</strong> lista paginada e busca de apoiadores
+      (nome, nome de usuário, e-mail, data de cadastro e comunidade de
+      fé), <strong>somente para consulta</strong>. A suspensão de contas
+      continua ocorrendo apenas pelo fluxo de denúncias (<strong>RF
+      16</strong> e <strong>RF 18.5</strong>).</li>
+  </ul>
+  <h4><strong>18.14 Módulo Igreja Perseguida (RF 18.14)</strong></h4>
+  <p>O item "Igreja Perseguida" do menu reúne, em uma única visão, tudo
+    o que é classificado como Igreja Perseguida:</p>
+  <ul>
+    <li>Conteúdos com a classificação Igreja Perseguida (cartas, pedidos
+      de oração, relatórios, testemunhos etc.), com as mesmas operações da
+      aba Conteúdos (<strong>RF 18.8</strong>);</li>
+    <li>Campanhas da Igreja Perseguida e suas Personas, com as mesmas
+      operações da aba Campanhas (<strong>RF 18.4</strong>);</li>
+    <li>Retirada emergencial e expurgo (<strong>RF 21.6</strong> e
+      <strong>RF 23.4</strong>).</li>
+  </ul>
+  <p>Os mesmos registros continuam aparecendo também em Conteúdos e em
+    Mobilizações &gt; Campanhas.</p>
   <h3 id="rf-19"><strong>19. Histórico de Campanhas</strong></h3>
   <h4><strong>19.1 Registro Histórico de Campanhas (RF 19.1)</strong></h4>
   <p>O sistema deve manter um histórico consultável das campanhas, armazenando apenas dados textuais (string) e datas relacionadas ao ciclo de vida da campanha. Este histórico deve contemplar, no mínimo, os seguintes itens:</p>
@@ -1875,9 +1997,10 @@
   <p>O Avaliador deve poder exercer as mesmas funções do Administrador
     nas abas Conteúdos (<strong>RF 18.8</strong>), Página Inicial
     (<strong>RF 18.9</strong>), Organizações (<strong>RF 18.7</strong>),
-    Visão Geral e Indicadores (<strong>RF 18.10</strong>) e Histórico de
-    Alterações (<strong>RF 18.11</strong>), inclusive sobre informações
-    da Igreja Perseguida.</p>
+    Visão Geral e Indicadores (<strong>RF 18.10</strong>), Histórico de
+    Alterações (<strong>RF 18.11</strong>), Usuários (<strong>RF
+    18.13</strong>) e Igreja Perseguida (<strong>RF 18.14</strong>),
+    inclusive sobre informações da Igreja Perseguida.</p>
   <h5><strong>20.5.3 Gerenciamento de Denúncias e Reativação (RF
       20.5.3)</strong></h5>
   <p>O Avaliador deve poder consultar a aba de denunciados, avaliar
@@ -1899,8 +2022,10 @@
     usuário com cargo de Avaliador) executou cada aprovação de
     missionário, cada reativação de conta suspensa, cada operação sobre
     campanhas e Personas (inclusive retirada do ar e expurgo), cada
-    operação sobre Conteúdos, Organizações (inclusive concessão e remoção
-    do status de Agência Parceira Verificada) e seções da Página Inicial,
+    operação sobre Conteúdos (inclusive exclusão), Organizações (inclusive
+    concessão e remoção do status de Agência Parceira Verificada) e
+    seções da Página Inicial (inclusive publicação e restauração de
+    versão),
     armazenando a identificação do usuário, a data e a hora da ação, o
     tipo de ação e a entidade afetada. O registro não deve copiar o
     conteúdo de biografias, histórias ou imagens; assim, um expurgo não
@@ -1966,7 +2091,8 @@
       <strong>zero ou mais</strong> Personas, sem limite máximo.</li>
     <li>Personas são criadas exclusivamente dentro de cada campanha e
       pertencem somente a ela. Não são usuários, missionários cadastrados
-      nem perfis permanentes, e não possuem página própria.</li>
+      nem perfis permanentes. Cada Persona possui uma página própria, mas
+      sempre vinculada à sua campanha (<strong>RF 21.4.5</strong>).</li>
     <li>Ao encerrar ou arquivar a campanha, a Persona permanece vinculada
       ao seu histórico, sem se transformar em perfil independente.</li>
   </ul>
@@ -1995,20 +2121,51 @@
     <li>As regras técnicas de proteção estão descritas no
       <strong>NF 1.5</strong>.</li>
   </ul>
-  <h5><strong>21.4.4 Exibição da Persona (RF 21.4.4)</strong></h5>
+  <h5><strong>21.4.4 Cards de Persona na Página da Campanha (RF
+      21.4.4)</strong></h5>
   <ul>
-    <li>As Personas são exibidas somente na página da sua campanha
-      (<strong>RF 13.3</strong>), em cards com nome narrativo, imagem
-      (quando houver), País ou Região (quando houver) e a história.</li>
+    <li>As Personas são exibidas na página da sua campanha
+      (<strong>RF 13.3</strong>) como cards <strong>empilhados
+      verticalmente</strong> (um abaixo do outro), na ordem definida pelo
+      administrador ou avaliador (<strong>RF 18.4.2</strong>).</li>
+    <li>Cada card exibe: imagem (quando houver), nome narrativo, rótulo,
+      País ou Região (quando houver), um trecho inicial da história e o
+      link "Ler história".</li>
+    <li>Ao clicar no card, o usuário é levado à página da Persona
+      (<strong>RF 21.4.5</strong>).</li>
     <li>Cada Persona deve exibir um rótulo visível:
       <strong>"Identidade protegida"</strong> (pessoa real) ou
-      <strong>"Representação narrativa"</strong> (fictícia).</li>
+      <strong>"Representação narrativa"</strong> (fictícia), tanto no
+      card quanto na sua página.</li>
     <li>Imagens ilustrativas devem exibir a legenda "Imagem
       ilustrativa".</li>
-    <li>O nome narrativo das Personas de campanhas publicadas é
-      pesquisável pela busca global (<strong>RF 7.2</strong>), levando à
-      página da campanha.</li>
   </ul>
+  <h5><strong>21.4.5 Página da Persona (RF 21.4.5)</strong></h5>
+  <p>Cada Persona possui uma página exclusiva, sempre vinculada à sua
+    campanha, com URL aninhada à da campanha (por exemplo,
+    <code>/campanhas/{campanha}/personas/{persona}</code>), contendo:</p>
+  <ul>
+    <li>No topo, o banner, o selo e o título da campanha e o botão
+      "Voltar à campanha";</li>
+    <li>A história completa da Persona: nome narrativo, imagem (quando
+      houver), rótulo, País ou Região (quando houver) e
+      história/biografia;</li>
+    <li>Botão de compartilhamento da URL da Persona;</li>
+    <li>Ao final, os cards das outras Personas da mesma campanha e o
+      botão de doação da Agência Missionária vinculada (Link de
+      redirecionamento da campanha).</li>
+  </ul>
+  <p>A página da Persona só é exibida enquanto a campanha estiver
+    publicada. O nome narrativo das Personas de campanhas publicadas é
+    pesquisável pela busca global (<strong>RF 7.2</strong>), e o resultado
+    leva a esta página.</p>
+  <h5><strong>21.4.6 URL de Persona Indisponível (RF 21.4.6)</strong></h5>
+  <p>Quando a Persona for retirada do ar ou expurgada (<strong>RF
+    21.6</strong>), ou a campanha deixar de estar publicada, a URL da
+    Persona deve exibir a mensagem neutra <strong>"Esta história não está
+    mais disponível"</strong>, sem nome, imagem ou qualquer detalhe da
+    Persona, com link para a página da campanha caso ela ainda esteja
+    publicada.</p>
   <h4><strong>21.5 Exibição da Campanha (RF 21.5)</strong></h4>
   <p>Uma Campanha da Igreja Perseguida publicada é pública e
     compartilhável como as demais (<strong>RF 13.5</strong> e
@@ -2051,10 +2208,13 @@
     (<strong>RF 18.8</strong>).</p>
   <p>Estrutura de referência:</p>
   <pre><code>Content {
-  id, title, description, body, type, status, coverImage, authorId,
-  isPersecutedChurch: boolean, isFeatured: boolean,
-  externalUrl, eventDate, eventEndDate, organizationName,
-  location, publishAt, publishedAt, archivedAt
+  id, title, summary, body, type, status, coverImage,
+  authorName, createdById, relatedLinks[],
+  isPersecutedChurch: boolean,
+  externalUrl, format, eventDate, eventEndDate, modality,
+  eventCity, eventCountry, isFree: boolean, workloadHours,
+  organizationName, location,
+  publishAt, publishedAt, updatedAt, archivedAt
 }</code></pre>
   <p>Os campos específicos são preenchidos conforme o tipo de
     conteúdo.</p>
@@ -2063,18 +2223,18 @@
     <li><strong>ARTICLE</strong> — Artigos e textos (texto, autor e
       imagem);</li>
     <li><strong>VIDEO</strong> — Vídeos por <strong>link externo</strong>
-      (YouTube ou outra plataforma de vídeo), com descrição; não há upload
+      (YouTube ou outra plataforma de vídeo) e descrição; não há upload
       de arquivos de vídeo;</li>
     <li><strong>MATERIAL</strong> — Materiais educativos por
       <strong>link externo</strong> (por exemplo, arquivo hospedado em
       serviço de terceiros), com formato e descrição; não há upload de
       arquivos;</li>
     <li><strong>EVENT</strong> — Divulgação de eventos externos (link
-      externo, organização responsável, data/horário de início e de
-      término);</li>
+      externo, organização responsável, datas, modalidade e gratuidade,
+      conforme <strong>RF 22.8.4</strong>);</li>
     <li><strong>TRAINING</strong> — Divulgação de treinamentos externos
-      (link externo, organização responsável, datas quando
-      aplicável);</li>
+      (mesmos campos do evento, com datas opcionais e carga horária,
+      conforme <strong>RF 22.8.4</strong>);</li>
     <li><strong>LETTER</strong> — Cartas e testemunhos;</li>
     <li><strong>REPORT</strong> — Relatórios e atualizações (texto,
       imagens e informações de contexto);</li>
@@ -2091,9 +2251,10 @@
       classificados como Igreja Perseguida também podem estar
       <strong>Retirados do ar</strong> (<strong>RF 23.4</strong>).</li>
     <li>Somente Conteúdos publicados são exibidos aos usuários.</li>
-    <li>O administrador ou o avaliador pode marcar Conteúdos como "em
-      destaque" para a seção correspondente da Página Inicial (<strong>RF
-      24</strong>).</li>
+    <li>Um Conteúdo está "em destaque" quando o administrador ou o
+      avaliador o seleciona em uma seção Destaques da Página Inicial
+      (<strong>RF 24.2</strong>), onde pode escolher livremente qualquer
+      Conteúdo publicado.</li>
   </ul>
   <h4><strong>22.5 Eventos e Treinamentos Externos (RF 22.5)</strong></h4>
   <ul>
@@ -2128,6 +2289,87 @@
     <strong>RF 6.2.6</strong>) com listagem paginada dos Conteúdos
     publicados e filtro por tipo (<strong>RF 22.2</strong>). Não há
     categorias além do tipo e da classificação Igreja Perseguida.</p>
+
+  <h4><strong>22.8 Formulário de Criação e Edição de Conteúdos (RF
+      22.8)</strong></h4>
+  <p>O administrador ou o avaliador cria e edita Conteúdos pela aba
+    Conteúdos do painel (<strong>RF 18.8</strong>), escolhendo primeiro o
+    tipo (<strong>RF 22.2</strong>). O formulário exibe os campos comuns e
+    os campos específicos do tipo escolhido.</p>
+  <h5><strong>22.8.1 Campos Comuns (RF 22.8.1)</strong></h5>
+  <ul>
+    <li>Título (Obrigatório, até 150 caracteres);</li>
+    <li>Resumo (Obrigatório, até 300 caracteres), usado nos cards e no
+      compartilhamento;</li>
+    <li>Imagem de capa (Obrigatória para todos os tipos, exceto Pedido
+      de Oração), com compressão (<strong>NF 2.1</strong>) e remoção de
+      metadados (<strong>NF 1.5</strong>);</li>
+    <li>Classificação Igreja Perseguida (<code>isPersecutedChurch</code>,
+      <strong>RF 23.2</strong>);</li>
+    <li>Publicação: salvar como rascunho, publicar agora ou agendar para
+      uma data e hora futuras (<strong>RF 22.4</strong>).</li>
+  </ul>
+  <h5><strong>22.8.2 Editor de Texto Rico (RF 22.8.2)</strong></h5>
+  <p>Artigos, Cartas e Relatórios possuem corpo escrito em editor de
+    texto rico, com até <strong>1.500 palavras</strong> (mesmo limite da
+    descrição das campanhas, <strong>RF 13.1</strong>), oferecendo:</p>
+  <ul>
+    <li>Títulos e subtítulos, negrito, itálico, listas numeradas e com
+      marcadores e citação;</li>
+    <li>Links no meio do texto;</li>
+    <li>Imagens no meio do texto, com compressão e remoção de
+      metadados.</li>
+  </ul>
+  <h5><strong>22.8.3 Links (RF 22.8.3)</strong></h5>
+  <ul>
+    <li>Links podem ser inseridos no corpo do texto (<strong>RF
+      22.8.2</strong>);</li>
+    <li>Todo Conteúdo pode ter uma lista opcional de <strong>"Links
+      relacionados"</strong> (título e URL), exibida ao final;</li>
+    <li>Links externos abrem em nova aba.</li>
+  </ul>
+  <h5><strong>22.8.4 Campos por Tipo (RF 22.8.4)</strong></h5>
+  <ul>
+    <li><strong>Artigo:</strong> corpo em texto rico e campo
+      <strong>"Autor"</strong> em texto livre (por exemplo, um missionário
+      convidado). Se vazio, exibe "Equipe Mission App". Quem cadastrou o
+      Conteúdo fica registrado apenas no Histórico de Alterações
+      (<strong>RF 20.7</strong>);</li>
+    <li><strong>Vídeo:</strong> link externo do vídeo (Obrigatório) e
+      descrição;</li>
+    <li><strong>Material:</strong> link externo (Obrigatório), formato
+      (por exemplo, PDF, apresentação, planilha) e descrição;</li>
+    <li><strong>Evento:</strong> data e hora de início (Obrigatório), data
+      e hora de término (Opcional), modalidade (Online, Presencial ou
+      Híbrido), cidade e país (Obrigatórios quando Presencial ou Híbrido),
+      organização responsável (Obrigatório), link externo (Obrigatório) e
+      indicação "Gratuito" ou "Pago";</li>
+    <li><strong>Treinamento:</strong> os mesmos campos do Evento, mas
+      com datas opcionais (treinamentos sempre disponíveis não têm data) e
+      carga horária opcional;</li>
+    <li><strong>Carta</strong> e <strong>Relatório:</strong> corpo em
+      texto rico; quando classificados como Igreja Perseguida, seguem o
+      <strong>RF 23.3</strong>;</li>
+    <li><strong>Pedido de Oração:</strong> título e texto do pedido; após
+      publicado, pode apenas ser editado ou arquivado.</li>
+  </ul>
+  <h5><strong>22.8.5 Edição de Conteúdo Publicado (RF 22.8.5)</strong></h5>
+  <p>Ao salvar a edição de um Conteúdo publicado, a alteração fica no ar
+    imediatamente e a página do Conteúdo passa a exibir
+    <strong>"Atualizado em {data}"</strong>. A edição é registrada no
+    Histórico de Alterações (<strong>RF 20.7</strong>).</p>
+  <h5><strong>22.8.6 Exclusão de Conteúdo (RF 22.8.6)</strong></h5>
+  <ul>
+    <li>O administrador ou o avaliador pode excluir permanentemente
+      qualquer Conteúdo, em qualquer status, após confirmação em janela
+      modal.</li>
+    <li>O Conteúdo excluído deixa de aparecer em todas as listagens, na
+      busca, nas seções da Página Inicial e nos destaques; sua URL passa a
+      retornar "página não encontrada".</li>
+    <li>A exclusão é registrada no Histórico de Alterações (<strong>RF
+      20.7</strong>). Para Conteúdos da Igreja Perseguida, continua
+      disponível o expurgo (<strong>RF 23.4</strong>).</li>
+  </ul>
 
   <h3 id="rf-23"><strong>23. Área da Igreja Perseguida</strong></h3>
   <h4><strong>23.1 Página Dedicada (RF 23.1)</strong></h4>
@@ -2177,28 +2419,101 @@
   <h4><strong>24.1 Seções Configuráveis (RF 24.1)</strong></h4>
   <p>A Página Inicial deve ser montada a partir de seções configuradas
     no painel administrativo (<strong>RF 18.9</strong>), sem depender de
-    conteúdos fixos no código. A mesma configuração vale para visitantes
-    e usuários autenticados.</p>
-  <pre><code>HomeSection { id, type, title, position, isActive, configuration }</code></pre>
-  <h4><strong>24.2 Tipos de Seção (RF 24.2)</strong></h4>
+    conteúdos fixos no código. Ela é:</p>
   <ul>
-    <li><strong>FEATURED_CONTENT</strong> — Conteúdos em destaque,
-      escolhidos e ordenados pelo administrador ou avaliador;</li>
-    <li><strong>LATEST_ARTICLES</strong> — Últimos artigos;</li>
-    <li><strong>VIDEOS</strong> — Vídeos recomendados;</li>
-    <li><strong>MATERIALS</strong> — Materiais educativos;</li>
-    <li><strong>EXTERNAL_EVENTS</strong> — Eventos divulgados;</li>
-    <li><strong>EXTERNAL_TRAININGS</strong> — Treinamentos
-      divulgados;</li>
-    <li><strong>CAMPAIGNS</strong> — Campanhas publicadas (de todos os
+    <li>a tela que apoiadores e missionários veem ao fazer login (e ao
+      clicar em "Home" na NavBar, <strong>RF 6.2.1</strong>);</li>
+    <li>a tela que visitantes veem ao clicar em "Conhecer a plataforma"
+      na landing page (<strong>RF 24.4</strong>).</li>
+  </ul>
+  <p>A mesma configuração de seções vale para visitantes e usuários
+    autenticados.</p>
+  <pre><code>HomeSection {
+  id, type, contentType, title, position, isActive,
+  mode: AUTOMATIC | MANUAL, itemCount, selectedItemIds[]
+}</code></pre>
+  <h4><strong>24.2 Tipos de Seção (RF 24.2)</strong></h4>
+  <p>Cada seção é associada a um tipo e só exibe itens desse tipo:</p>
+  <ul>
+    <li><strong>Seção de tipo de conteúdo</strong> — associada a um dos
+      tipos de Conteúdo (<strong>RF 22.2</strong>): Artigos, Vídeos,
+      Materiais, Eventos, Treinamentos, Cartas, Relatórios ou Pedidos de
+      Oração. Uma seção de Artigos exibe apenas artigos, uma de Vídeos
+      apenas vídeos, e assim por diante. Seções de Pedidos de Oração
+      exibem o botão "Estou orando" (<strong>RF 22.6.3</strong>);</li>
+    <li><strong>Campanhas</strong> — campanhas publicadas (de todos os
       tipos), com link "Ver todas" para a Página de Campanhas (<strong>RF
       13.8</strong>);</li>
-    <li><strong>LATEST_POSTS</strong> — Últimas postagens.</li>
+    <li><strong>Igreja Perseguida</strong> — Conteúdos classificados como
+      Igreja Perseguida e Campanhas da Igreja Perseguida publicadas, com
+      link para a Área da Igreja Perseguida (<strong>RF 23</strong>);</li>
+    <li><strong>Destaques</strong> — seção livre: o administrador ou o
+      avaliador seleciona e ordena quaisquer Conteúdos publicados, de
+      qualquer tipo.</li>
   </ul>
-  <h4><strong>24.3 Feed como Seção (RF 24.3)</strong></h4>
-  <p>Para o usuário autenticado, a seção LATEST_POSTS exibe o seu feed
-    principal (postagens dos missionários que segue). Para o visitante, a
-    seção exibe as postagens públicas mais recentes.</p>
+  <h5><strong>24.2.1 Modo Automático ou Manual (RF 24.2.1)</strong></h5>
+  <ul>
+    <li><strong>Automático:</strong> a seção exibe os itens publicados
+      mais recentes do seu tipo;</li>
+    <li><strong>Manual:</strong> o administrador ou o avaliador seleciona
+      e ordena itens específicos, escolhidos apenas entre os itens do tipo
+      da seção;</li>
+    <li>A seção Destaques é sempre manual; as demais podem usar qualquer
+      um dos dois modos.</li>
+  </ul>
+  <h5><strong>24.2.2 Configuração da Seção (RF 24.2.2)</strong></h5>
+  <ul>
+    <li>Título editável, exibido na Página Inicial;</li>
+    <li>Quantidade de itens exibidos: de 3 a 12;</li>
+    <li>Ativa ou inativa;</li>
+    <li>O mesmo tipo pode ser usado em mais de uma seção, cada uma com
+      título e itens próprios;</li>
+    <li>Itens que deixarem de estar publicados (arquivados, excluídos ou
+      retirados do ar) somem automaticamente das seções, inclusive das
+      manuais.</li>
+  </ul>
+  <p>A mesma Página Inicial (mesmas seções, na mesma ordem) é exibida
+    para apoiadores, missionários e visitantes. O feed de postagens não é
+    um tipo de seção configurável: ele é sempre exibido no final da
+    página (<strong>RF 24.3</strong>).</p>
+  <h4><strong>24.3 Feed Fixo no Final da Página (RF 24.3)</strong></h4>
+  <ul>
+    <li>O feed é sempre exibido <strong>por último</strong>, abaixo de
+      todas as seções configuráveis, com carregamento paginado ou rolagem
+      infinita (<strong>NF 2.3</strong>). O administrador ou o avaliador
+      não pode removê-lo, desativá-lo nem mudar sua posição.</li>
+    <li>Para apoiadores e missionários, o feed exibe as postagens dos
+      missionários que seguem (<strong>RF 5.3.1</strong> e <strong>RF
+      4.4.2</strong>).</li>
+    <li>Para visitantes e para usuários que ainda não seguem ninguém, o
+      feed exibe as postagens públicas mais recentes de todos os
+      missionários, com um convite para seguir missionários (ou para se
+      cadastrar, no caso de visitantes).</li>
+  </ul>
+  <h4><strong>24.4 Acesso pela Landing Page (RF 24.4)</strong></h4>
+  <p>O visitante não autenticado chega primeiro à landing page
+    (<strong>RF 6.3</strong>). Ao clicar no botão "Conhecer a
+    plataforma", é levado à Página Inicial Administrável em modo de
+    leitura (<strong>RF 1.4</strong>); ações que exigem conta disparam o
+    alerta de cadastro (<strong>RF 1.4.1</strong>).</p>
+
+  <h4><strong>24.5 Edição, Pré-visualização e Publicação (RF
+      24.5)</strong></h4>
+  <ul>
+    <li>As alterações feitas pelo administrador ou pelo avaliador na aba
+      Página Inicial (<strong>RF 18.9</strong>) ficam em uma versão de
+      <strong>rascunho</strong>, sem afetar a página no ar.</li>
+    <li>O botão <strong>"Pré-visualizar"</strong> exibe a página como
+      ficará após a publicação, com as seções do rascunho e um feed de
+      exemplo no final.</li>
+    <li>O botão <strong>"Publicar alterações"</strong> coloca o rascunho
+      no ar para todos os públicos de uma só vez.</li>
+    <li>A versão publicada imediatamente anterior fica guardada e pode
+      ser recolocada no ar pelo botão <strong>"Restaurar versão
+      anterior"</strong>, mediante confirmação.</li>
+    <li>Publicações e restaurações são registradas no Histórico de
+      Alterações (<strong>RF 20.7</strong>).</li>
+  </ul>
 
   <h3 id="rf-25"><strong>25. Agências Missionárias e
       Organizações</strong></h3>
