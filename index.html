@@ -60,6 +60,11 @@
     <li><a href="#rf-19">19. Histórico de Campanhas</a></li>
     <li><a href="#rf-20">20. Papéis e Privilégios do
         Avaliador</a></li>
+    <li><a href="#rf-21">21. Campanhas da Igreja Perseguida e Personas</a></li>
+    <li><a href="#rf-22">22. Conteúdos</a></li>
+    <li><a href="#rf-23">23. Área da Igreja Perseguida</a></li>
+    <li><a href="#rf-24">24. Página Inicial Administrável</a></li>
+    <li><a href="#rf-25">25. Agências Missionárias e Organizações</a></li>
   </ul>
   <h3>🔒 Requisitos Não Funcionais</h3>
   <ul>
@@ -69,6 +74,7 @@
         <li><a href="#rnf-1-2">1.2 Conformidade com a LGPD (NF 1.2)</a></li>
         <li><a href="#rnf-1-3">1.3 Proteção contra Ataques de Força Bruta (NF 1.3)</a></li>
         <li><a href="#rnf-1-4">1.4 Comunicação Segura (NF 1.4)</a></li>
+        <li><a href="#rnf-1-5">1.5 Proteção de Identidades da Igreja Perseguida (NF 1.5)</a></li>
       </ul>
     </li>
     <li><strong><a href="#rnf-2">2. Desempenho (NF.2)</a></strong>
@@ -154,7 +160,16 @@
     <li>Área de doação (apenas visão de um usuário comum)</li>
     <li>Projetos de um missionário</li>
     <li>Pesquisar perfis</li>
+    <li>Página inicial (conforme <strong>RF 24</strong>)</li>
+    <li>Página de Campanhas e páginas individuais de campanhas, inclusive
+      as da Igreja Perseguida (conforme <strong>RF 13</strong> e
+      <strong>RF 21</strong>)</li>
+    <li>Área de Conteúdos (conforme <strong>RF 22</strong>)</li>
+    <li>Área da Igreja Perseguida (conforme <strong>RF 23</strong>)</li>
   </ul>
+  <p>Ações de interação sobre essas rotas (como curtir um Conteúdo ou
+    marcar "Estou orando") continuam exigindo autenticação, conforme
+    <strong>RF 1.4.1</strong>.</p>
   <h5><strong>1.4.1 Fluxo de Visitantes e Alertas (RF
       1.4.1)</strong></h5>
   <p>O usuário não autenticado deve ter exibido na página um botão
@@ -345,6 +360,10 @@
       ficar imediatamente disponível na busca para os demais usuários da
       plataforma e ser automaticamente selecionada no cadastro em
       andamento.</li>
+    <li>Toda agência cadastrada por este fluxo nasce com o status
+      <strong>"Não verificada"</strong>. Somente o Administrador ou o
+      Avaliador pode marcá-la como <strong>"Agência Parceira
+      Verificada"</strong>, conforme <strong>RF 25</strong>.</li>
     <li><em>Consulte o fluxo de referência no link:</em> <a
         href="https://app.globalswitchboard.io/kc-creation/personal"
         target="_blank" rel="noopener noreferrer">Cadastro de Comunidade
@@ -464,12 +483,20 @@
       Apoiador (RF 5.4)</strong></h4>
   <h5><strong>5.4.1 Aba Projetos de Impacto (RF 5.4.1)</strong></h5>
   <p>O sistema deve exibir uma seção dedicada com recomendações de
-    projetos e campanhas missionárias (curadas por administradores ou
-    avaliadores, ou por algoritmo), incentivando o apoio a novas
-    causas.</p>
+    Projetos de Impacto (priorizando os projetos associados a campanhas
+    curadas por administradores ou avaliadores, e em seguida por
+    algoritmo), incentivando o apoio a novas causas, conforme
+    <strong>RF 14</strong>.</p>
   <h5><strong>5.4.2 Pesquisa (RF 5.4.2)</strong></h5>
   <p>Acesso à ferramenta de busca global para localizar ativamente
     missionários específicos ou projetos de interesse.</p>
+  <h5><strong>5.4.3 Campanhas e Conteúdos (RF 5.4.3)</strong></h5>
+  <p>O apoiador (e qualquer usuário autenticado) pode visualizar e
+    compartilhar campanhas (<strong>RF 13</strong> e <strong>RF
+    21</strong>) e Conteúdos (<strong>RF 22</strong>), curtir Conteúdos e
+    marcar "Estou orando" em Pedidos de Oração (<strong>RF
+    22.6</strong>). O apoio financeiro às campanhas acontece fora da
+    plataforma, pelo link de redirecionamento da campanha.</p>
   <h4><strong>5.5 Interação com Missionários e Doação do Apoiador
       (RF 5.5)</strong></h4>
   <h5><strong>5.5.1 Visualização de Perfis (RF 5.5.1)</strong></h5>
@@ -492,7 +519,10 @@
   <h4><strong>6.2 Itens de Navegação para Usuário Autenticado (RF 6.2)</strong></h4>
   <p>A barra de navegação deve conter os seguintes atalhos:</p>
   <h5><strong>6.2.1 Home (RF 6.2.1)</strong></h5>
-  <p>Redireciona o usuário para seu feed principal.</p>
+  <p>Redireciona o usuário para a Página Inicial Administrável
+    (<strong>RF 24</strong>), na qual o seu feed principal (postagens dos
+    missionários seguidos) é exibido como a seção "Últimas
+    Postagens".</p>
   <h5><strong>6.2.2 Pesquisar (RF 6.2.2)</strong></h5>
   <p>Acesso à funcionalidade de busca de missionários e projetos.</p>
   <h5><strong>6.2.3 Projetos (RF 6.2.3)</strong></h5>
@@ -506,11 +536,24 @@
     conforme definido <strong>Requisito 15</strong>.</p>
   <h5><strong>6.2.5 Sair (RF 6.2.5)</strong></h5>
   <p>Funcionalidade para encerrar a sessão do usuário.</p>
+  <h5><strong>6.2.6 Conteúdos (RF 6.2.6)</strong></h5>
+  <p>Acesso direto à Área de Conteúdos (artigos, vídeos, materiais,
+    eventos, treinamentos, cartas, relatórios e pedidos de oração),
+    conforme <strong>Requisito 22</strong>.</p>
+  <h5><strong>6.2.7 Igreja Perseguida (RF 6.2.7)</strong></h5>
+  <p>Acesso direto à Área da Igreja Perseguida, conforme
+    <strong>Requisito 23</strong>.</p>
+  <p>A Página de Campanhas (<strong>RF 13.8</strong>) não possui atalho
+    próprio na NavBar: é acessada pela seção "Campanhas" da Página
+    Inicial (<strong>RF 24</strong>).</p>
   <h4><strong>6.3 Comportamento do Visitante na NavBar (RF 6.3)</strong></h4>
   <p>Para usuários não autenticados, a barra de navegação deve exibir
     o logotipo da plataforma (que redireciona para a página
     inicial/landing page) e um botão de destaque "Cadastre-se" ou
     "Login", incentivando a entrada na plataforma.</p>
+  <p>Os atalhos "Conteúdos" (RF 6.2.6) e "Igreja Perseguida" (RF 6.2.7)
+    também devem ser exibidos aos visitantes, por se tratarem de rotas
+    públicas (<strong>RF 1.4</strong>).</p>
   <h3 id="rf-7"><strong>7. Busca e Filtragem</strong></h3>
   <h4><strong>7.1 Acesso à Busca (RF 7.1)</strong></h4>
   <p>O sistema deve permitir iniciar uma pesquisa através de um ícone
@@ -523,12 +566,23 @@
     <li>Nome do Missionário ou Usuário</li>
     <li>Título do Projeto de Impacto</li>
     <li>Título da Campanha</li>
+    <li>Título do Conteúdo publicado (<strong>RF 22</strong>)</li>
+    <li>Nome narrativo de Persona de campanha da Igreja Perseguida
+      publicada (<strong>RF 21.4</strong>)</li>
   </ul>
   <h4><strong>7.3 Exibição de Resultados (RF 7.3)</strong></h4>
   <p>O sistema deve apresentar os resultados em uma lista ou grade,
     exibindo a foto de perfil e o nome/título correspondente,
     permitindo que o usuário clique para visitar o perfil, projeto ou
     campanha encontrado.</p>
+  <ul>
+    <li>Um resultado de Conteúdo leva à página do Conteúdo.</li>
+    <li>Um resultado de Persona leva à página da campanha da Igreja
+      Perseguida à qual a Persona pertence, pois a Persona não possui
+      página nem perfil próprio (<strong>RF 21.4</strong>).</li>
+    <li>Conteúdos e Personas retirados do ar ou expurgados
+      (<strong>RF 21.6</strong>) não devem aparecer nos resultados.</li>
+  </ul>
   <h3 id="rf-8"><strong>8. Postagens</strong></h3>
   <h4><strong>8.1 Criação de Postagens (RF 8.1)</strong></h4>
   <ul>
@@ -1034,6 +1088,9 @@
   <h4>13.1 Cadastro de Campanhas (RF 13.1)</h4>
   <p>Cada Campanha deverá possuir obrigatoriamente:</p>
   <ul>
+    <li>Tipo de Campanha: <strong>Default</strong> ou <strong>Igreja
+      Perseguida</strong> (conforme <strong>RF 13.7</strong> e
+      <strong>RF 21</strong>);</li>
     <li>Título;</li>
     <li>Subtítulo;</li>
     <li>Descrição de até 1.500 palavras;</li>
@@ -1048,12 +1105,27 @@
     <li>Data de início;</li>
     <li>Data de término;</li>
   </ul>
+  <p>Campo adicional de Agência Missionária:</p>
+  <ul>
+    <li><strong>Campanha Default:</strong> Agência Missionária
+      <strong>opcional</strong>. Quando informada, deve ser exatamente uma
+      agência com o status "Agência Parceira Verificada"
+      (<strong>RF 25.2</strong>);</li>
+    <li><strong>Campanha da Igreja Perseguida:</strong> Agência
+      Missionária <strong>obrigatória</strong>, conforme <strong>RF
+      21.2</strong>.</li>
+  </ul>
   <p>O sistema deve permitir o cadastro de Campanhas de Divulgação
     destinadas à promoção de campanhas missionários e seus projetos
     associados. Devem ser criadas exclusivamente pelo administrador ou
     pelo avaliador, conforme <strong>Requisito 18.4</strong>.</p>
+  <p>As campanhas têm finalidade exclusivamente de conscientização e
+    mobilização: a plataforma <strong>não</strong> registra metas
+    financeiras, valores arrecadados nem histórico de contribuições. O
+    apoio financeiro acontece fora da plataforma, por meio do Link de
+    redirecionamento.</p>
   <h4>13.2 Associação de Projetos de Impacto (RF 13.2)</h4>
-  <p><strong>Uma Campanha pode ou não ter Projetos de Impacto associados</strong>. Caso tenha, poderá possuir um ou mais Projetos de Impacto
+  <p><strong>Uma Campanha Default pode ou não ter Projetos de Impacto associados</strong>. Caso tenha, poderá possuir um ou mais Projetos de Impacto
     associados.</p>
   <p>Os projetos associados deverão ser selecionados pelo
     administrador ou pelo avaliador durante a criação ou edição da
@@ -1061,9 +1133,14 @@
   </p>
   <p>Um Projeto de Impacto poderá participar de diferentes
     campanhas.</p>
+  <p>Campanhas da Igreja Perseguida <strong>não</strong> podem ter
+    Projetos de Impacto (nem, por consequência, missionários)
+    associados, conforme <strong>RF 21.3</strong>.</p>
   <h4>13.3 Página da Campanha (RF 13.3)</h4>
-  <p>Cada campanha publicada deverá possuir uma página própria
-    contendo:</p>
+  <p>Cada campanha publicada deverá possuir uma página própria,
+    acessível pela seção "Campanhas" da Página Inicial
+    (<strong>RF 24</strong>) e pela Página de Campanhas
+    (<strong>RF 13.8</strong>), contendo:</p>
   <ul>
     <li>Banner principal;</li>
     <li>Título;</li>
@@ -1074,48 +1151,40 @@
     <li>Dia Oficial de Realização da Campanha nas Igrejas;</li>
     <li>Até cinco imagens;</li>
     <li>Até 1 (um) link para vídeo: URL externa para Youtube ou plataforma externa de vídeo;</li>
+    <li>Agência Missionária vinculada (nome e website), quando
+      houver;</li>
     <li>Botão de redirecionamento;</li>
     <li>Botão de compartilhamento;</li>
-    <li>Botão "Ir para a seção de Projetos de Impactos".</li>
+    <li><strong>(Campanha Default)</strong> Lista dos Projetos de
+      Impacto associados, no formato de cards descrito no
+      <strong>Requisito 14.2</strong>, cada um com acesso direto à sua
+      página individual;</li>
+    <li><strong>(Campanha da Igreja Perseguida)</strong> Personas da
+      campanha, conforme <strong>RF 21.4</strong>.</li>
   </ul>
-  <h4>13.4 Integração com a Seção de Exploração de Projetos de
+  <h4>13.4 Relação com a Seção de Exploração de Projetos de
     Impacto (RF 13.4)</h4>
-  <h5>13.4.1 Exibição da Campanha na Área de Exploração de Projetos
-    de Impacto (RF 13.4.1)</h5>
-  <p>Ao selecionar "Ir para a seção de Projetos de Impacto", as
-    campanhas publicadas deverão ser exibidas na Aba de Exploração de
-    Projetos de Impacto da plataforma, onde devem:</p>
-  <ul>
-    <li>aparecer no topo da Aba de Exploração de Projetos de Impacto,
-      em um contêiner contendo:
-      <ul>
-        <li>Carrossel rotativo de imagens;</li>
-        <li>Título da Campanha;</li>
-        <li>Subtítulo da Campanha;</li>
-        <li>Descrição da Campanha;</li>
-        <li>Selo de Campanha;</li>
-        <li>Dia Oficial de Realização da Campanha nas Igrejas;</li>
-        <li>Botão para redirecionar à Página da Campanha;</li>
-        <li>Botão "Ver Projetos de Impacto" (Link que leva aos Projetos de
-          Impacto selecionados);</li>
-        <li>Botão de compartilhamento.</li>
-      </ul>
-    </li>
-  </ul>
-  <h5>13.4.2 Exibição dos Projetos de Impacto pertencentes a uma Campanha na Seção de Exploração de Projetos de Impacto (RF 13.4.2)</h5>
-  <p>O sistema deverá apresentar os Projetos de Impacto vinculados à
-    campanha abaixo do contêiner de Campanha.</p>
-  <p>O design dos Cards de Projetos de Impacto na Aba de Exploração de Projetos de Impacto está descrito no
-    <strong>Requisito 14</strong>. Cada Card de Projeto de Impacto que faz parte
-    de uma Campanha deve ter em seu card os seguintes elementos
-    adicionais:
-  </p>
+  <h5>13.4.1 Campanhas fora da Seção de Projetos de Impacto (RF 13.4.1)</h5>
+  <p>As campanhas <strong>não</strong> devem ser exibidas na Aba de
+    Exploração de Projetos de Impacto (<strong>RF 14</strong>). Elas são
+    exibidas apenas na seção "Campanhas" da Página Inicial
+    (<strong>RF 24</strong>), na Página de Campanhas
+    (<strong>RF 13.8</strong>), em sua página própria
+    (<strong>RF 13.3</strong>) e, no caso das campanhas da Igreja
+    Perseguida, também na Área da Igreja Perseguida
+    (<strong>RF 23</strong>).</p>
+  <h5>13.4.2 Sinalização de Projetos de Impacto em Campanha (RF 13.4.2)</h5>
+  <p>Na Aba de Exploração de Projetos de Impacto, cada Card de
+    Projeto de Impacto que faz parte de uma Campanha Default publicada
+    deve exibir os seguintes elementos adicionais (conforme
+    <strong>RF 14.2.5</strong> e <strong>RF 14.2.6</strong>):</p>
   <ul>
     <li>Selo de Campanha;</li>
     <li>Título da campanha.</li>
   </ul>
-  <p>Cada projeto deverá possuir acesso direto à sua página
-    individual (RF 14).</p>
+  <p>Esses projetos devem ser exibidos com prioridade na Aba de
+    Exploração, conforme <strong>RF 14.4</strong>. Cada projeto deverá
+    possuir acesso direto à sua página individual (RF 14).</p>
   <h5>13.4.3 Descoberta de Campanhas (RF 13.4.3)</h5>
   <p>Deverá ser possível encontrar campanhas através de buscas na plataforma.</p>
   <h4>13.5 Compartilhamento (RF 13.5)</h4>
@@ -1124,8 +1193,11 @@
   <h4>13.6 Exibição para os Usuários (RF 13.6)</h4>
   <p>Somente campanhas com status Publicada deverão ser exibidas aos
     usuários, conforme <strong>Requisito 18.4</strong>.</p>
-  <p>Campanhas arquivadas ou em rascunho não deverão ser acessíveis
-    pela interface pública.</p>
+  <p>Campanhas arquivadas, em rascunho ou retiradas do ar
+    (<strong>RF 21.6</strong>) não deverão ser acessíveis pela interface
+    pública.</p>
+  <p>Campanhas publicadas são públicas e compartilháveis,
+    independentemente do tipo (inclusive as da Igreja Perseguida).</p>
 
   <h4>13.7 Padrão de Criação de Campanhas (RF 13.7)</h4>
 
@@ -1151,7 +1223,18 @@
   <ul>
     <li>
       <strong>Campanha Default</strong>: exige Data de Início e Data de Término,
-      com validação de que o término seja posterior ao início;
+      com validação de que o término seja posterior ao início; aceita
+      Projetos de Impacto associados (RF 13.2) e, opcionalmente, uma
+      Agência Parceira Verificada; <strong>não</strong> aceita Personas;
+    </li>
+    <li>
+      <strong>Campanha da Igreja Perseguida</strong>
+      (<code>CampanhaIgrejaPerseguida</code>): exige Data de Início e Data
+      de Término (término posterior ao início) e exatamente uma Agência
+      Parceira Verificada; <strong>não</strong> aceita Projetos de
+      Impacto nem missionários associados; é o <strong>único</strong> tipo
+      que aceita Personas (<code>CampaignPersona</code>), conforme
+      <strong>RF 21</strong>.
     </li>
   </ul>
 
@@ -1167,10 +1250,66 @@
       associada a Projetos de Impacto (RF 13.2) ou publicada (RF 13.6);
     </li>
     <li>
+      uma Campanha da Igreja Perseguida <strong>não possa existir</strong>
+      (nem ser salva como rascunho) sem estar associada a uma Agência
+      Parceira Verificada;
+    </li>
+    <li>
       novos tipos de Campanha possam ser adicionados futuramente sem necessidade
       de alteração das regras já existentes, respeitando o princípio de
       aberto/fechado (Open/Closed).
     </li>
+  </ul>
+
+  <p>Modelo de domínio das campanhas:</p>
+  <ul>
+    <li><code>Campaign</code> — campanha de mobilização (tipo, campos do
+      RF 13.1, status, indicador "em destaque", agência opcional/obrigatória
+      conforme o tipo, País ou Região opcional em texto livre para o tipo
+      Igreja Perseguida);</li>
+    <li><code>CampaignPersona</code> { id, campaignId, name, biography,
+      image, imageOrigin, location, isFictional } — pertence
+      exclusivamente a uma campanha do tipo Igreja Perseguida, por meio de
+      <code>campaignId</code>; não é usuário, missionário nem perfil
+      permanente da plataforma;</li>
+    <li><code>Organization</code> — agência missionária ou comunidade de
+      fé, com status de verificação (<strong>RF 25</strong>);</li>
+    <li>Relações: <code>Campaign</code> N → 0..1
+      <code>Organization</code> (agência); <code>Campaign</code> N ↔ N
+      <code>Project</code> (somente Default); <code>Campaign</code> 1 → N
+      <code>CampaignPersona</code> (somente Igreja Perseguida).</li>
+  </ul>
+  <p>"Igreja Perseguida" é um <strong>tipo de campanha</strong> (e, para
+    Conteúdos, uma classificação — <strong>RF 22</strong>), e não um
+    módulo independente com estruturas duplicadas.</p>
+
+  <h4>13.8 Página de Campanhas (RF 13.8)</h4>
+  <p>O sistema deve possuir uma página "Campanhas", acessível a partir
+    da seção "Campanhas" da Página Inicial (<strong>RF 24</strong>),
+    que lista todas as campanhas publicadas.</p>
+  <h5>13.8.1 Campanha em Destaque (RF 13.8.1)</h5>
+  <p>O topo da página deve destacar a <strong>Campanha em
+    Destaque</strong>:</p>
+  <ul>
+    <li>O administrador ou o avaliador marca, no painel
+      (<strong>RF 18.4</strong>), exatamente uma campanha publicada como
+      "em destaque". Marcar uma nova campanha desmarca a anterior.</li>
+    <li>Caso nenhuma campanha esteja marcada (ou a campanha marcada seja
+      arquivada, encerrada ou retirada do ar), o sistema destaca a campanha
+      publicada e ainda vigente com a data de início mais recente.</li>
+    <li>O destaque exibe banner, título, subtítulo, selo, Dia Oficial de
+      Realização nas Igrejas e um botão para a página da campanha
+      (<strong>RF 13.3</strong>).</li>
+  </ul>
+  <h5>13.8.2 Listagem e Filtros (RF 13.8.2)</h5>
+  <ul>
+    <li>Listagem paginada (<strong>NF 2.3</strong>) em cards com banner,
+      selo, título, subtítulo e período da campanha; cada card leva à
+      página da campanha.</li>
+    <li>Filtro por tipo de campanha: Todas, Default ou Igreja
+      Perseguida.</li>
+    <li>Campanhas da Igreja Perseguida também são listadas na Área da
+      Igreja Perseguida (<strong>RF 23</strong>).</li>
   </ul>
   <h3 id="rf-14"><strong>14. Seção de Projetos de Impactos</strong></h3>
   <h4><strong>14.1 Aba de Projetos de Impacto (RF 14.1)</strong></h4>
@@ -1207,7 +1346,12 @@
     administradores ou avaliadores durante uma campanha de promoção de
     projetos, conforme painel de gerenciamento administrativo.</p>
   <ul>
-    <li>Caso haja uma lista de projetos selecionados, será exibido um contêiner com os detalhes da Campanha, conforme especifica o <strong>Requisito 13</strong>.</li>
+    <li>Caso haja uma lista de projetos selecionados (projetos associados
+      a Campanhas Default publicadas), esses projetos devem ser exibidos
+      <strong>primeiro</strong>, cada um sinalizado com o Selo e o Título
+      da Campanha (RF 14.2.5 e RF 14.2.6). Nenhum contêiner ou destaque da
+      Campanha em si é exibido nesta aba, conforme <strong>RF
+      13.4.1</strong>.</li>
     <li>Após todos os projetos selecionados pelo administrador ou pelo
       avaliador terem sido exibidos ao usuário, então, uma heurística de
       aleatoriedade será usada para selecionar as recomendações
@@ -1394,8 +1538,12 @@
     painel de gestão deve ser negado.</p>
   <h4><strong>17.3 Privilégios (RF 17.3)</strong></h4>
   <p>Usuários com o cargo de Avaliador podem exercer funções de
-    administrador nas abas operacionais do painel (aprovação de
-    missionários, campanhas e tratamento de denúncias/reativação). A
+    administrador nas abas operacionais do painel (visão geral e
+    indicadores, aprovação de missionários, campanhas e personas,
+    conteúdos, página inicial, organizações, histórico de alterações e
+    tratamento de denúncias/reativação). Não há permissões por área: o
+    Administrador e o Avaliador acessam todas as abas operacionais,
+    inclusive as informações da Igreja Perseguida. A
     gestão de atribuição/revogação do cargo de avaliador e o controle de
     contas de administradores permanecem prerrogativas exclusivas do
     Administrador, conforme <strong>RF 18.6</strong> e <strong>RF
@@ -1435,14 +1583,19 @@
     uma campanha e uma lista curada de projetos associados que serão
     exibidos com
     prioridade na seção "Explore novos projetos" dos usuários, além de
-    criar uma página para a Campanha.</p>
+    criar uma página para a Campanha. A mesma aba gerencia as Campanhas
+    da Igreja Perseguida e suas Personas (<strong>RF 21</strong>).</p>
   <h5>18.4.1 Listagem de Campanhas (RF 18.4.1)</h5>
   <p>O sistema deve apresentar uma listagem paginada contendo todas
     as campanhas cadastradas, exibindo no mínimo:</p>
   <ul>
     <li>Título;</li>
-    <li>Status (Rascunho, Publicada ou Arquivada);</li>
-    <li>Quantidade de Projetos de Impacto associados;</li>
+    <li>Tipo (Default ou Igreja Perseguida);</li>
+    <li>Status (Rascunho, Publicada, Arquivada ou Retirada do ar);</li>
+    <li>Agência Missionária vinculada (quando houver);</li>
+    <li>Quantidade de Projetos de Impacto associados (Default) ou de
+      Personas (Igreja Perseguida);</li>
+    <li>Indicação de "Campanha em Destaque" (<strong>RF 13.8.1</strong>);</li>
     <li>Data de publicação;</li>
     <li>Data de encerramento (quando existir).</li>
   </ul>
@@ -1454,14 +1607,28 @@
     <li>Publicar campanhas;</li>
     <li>Arquivar campanhas;</li>
     <li>Excluir campanhas;</li>
-    <li>Duplicar campanhas.</li>
+    <li>Duplicar campanhas (a duplicação de uma Campanha da Igreja
+      Perseguida <strong>não</strong> copia suas Personas);</li>
+    <li>Escolher o tipo da campanha na criação (Default ou Igreja
+      Perseguida); o tipo não pode ser alterado depois de criada;</li>
+    <li>Vincular ou desvincular a Agência Missionária, buscando apenas
+      entre agências com status "Agência Parceira Verificada"
+      (<strong>RF 25.2</strong>);</li>
+    <li>Marcar ou desmarcar uma campanha publicada como "Campanha em
+      Destaque" (<strong>RF 13.8.1</strong>);</li>
+    <li>Criar, editar, reordenar e excluir Personas das Campanhas da
+      Igreja Perseguida (<strong>RF 21.4</strong>);</li>
+    <li>Retirar do ar imediatamente e expurgar uma campanha da Igreja
+      Perseguida ou uma Persona (<strong>RF 21.6</strong>).</li>
   </ul>
   <h5>18.4.3 Associação de Projetos (RF 18.4.3)</h5>
-  <p>Durante a edição de uma campanha, o administrador ou o avaliador
+  <p>Durante a edição de uma Campanha Default, o administrador ou o avaliador
     deve poder pesquisar Projetos de Impacto pelo nome e associar ou
     remover projetos da campanha.</p>
   <p>O sistema não deve permitir que um mesmo projeto seja associado
     mais de uma vez à mesma campanha.</p>
+  <p>A busca e associação de projetos não é exibida para Campanhas da
+    Igreja Perseguida (<strong>RF 21.3</strong>).</p>
   <h5>18.4.4 Controle de Publicação (RF 18.4.4)</h5>
   <p>O administrador ou o avaliador deve poder alterar o estado da
     campanha entre:</p>
@@ -1472,6 +1639,11 @@
   </ul>
   <p>Somente campanhas publicadas poderão ser exibidas aos usuários
     da plataforma.</p>
+  <p>As Campanhas da Igreja Perseguida seguem o mesmo fluxo de estados
+    das demais (Rascunho → Publicada → Arquivada), <strong>sem</strong>
+    etapa adicional de revisão de segurança. Adicionalmente, qualquer
+    campanha da Igreja Perseguida pode passar ao estado "Retirada do ar"
+    a partir de qualquer outro estado, conforme <strong>RF 21.6</strong>.</p>
   <h5>18.4.5 Ordenação de Destaques (RF 18.4.5)</h5>
   <p>A lista de destaques da campanha deve possuir um botão "Remover", permitindo a exclusão individual de uma campanha da seleção, além de um botão "Esvaziar Lista" que, mediante confirmação, remove todos os projetos da seleção atual de uma só vez.</p>
   <h4><strong>18.5 Gerenciamento de Denúncias e Reativação de Contas
@@ -1541,6 +1713,87 @@
     autoria das ações já executadas pelo usuário durante o período em
     que atuou como avaliador, em conformidade com o <strong>RF
       20.7</strong> e o <strong>NF 4.5 (Traçabilidade – LGPD)</strong>.</p>
+  <h4><strong>18.7 Gerenciamento de Organizações (RF 18.7)</strong></h4>
+  <p>O painel administrativo deve possuir uma aba "Organizações",
+    acessível ao administrador e ao avaliador, que lista as Agências
+    Missionárias e Comunidades de Fé cadastradas e permite:</p>
+  <ul>
+    <li>Pesquisar organizações por nome, tipo (Agência Missionária ou
+      Comunidade de Fé) e status de verificação;</li>
+    <li>Editar os dados cadastrais de uma organização (os mesmos campos do
+      modal do <strong>RF 3.1.2</strong>);</li>
+    <li>Marcar ou desmarcar uma agência como "Agência Parceira
+      Verificada", conforme <strong>RF 25.2</strong>;</li>
+    <li>Alterar a Agência Missionária à qual um missionário está
+      vinculado, conforme <strong>RF 25.4</strong>.</li>
+  </ul>
+  <h4><strong>18.8 Gerenciamento de Conteúdos (RF 18.8)</strong></h4>
+  <p>O painel administrativo deve possuir uma aba "Conteúdos" na qual o
+    administrador ou o avaliador pode:</p>
+  <ul>
+    <li>Listar (paginado) os Conteúdos com título, tipo, status,
+      classificação Igreja Perseguida, indicação de destaque e data de
+      publicação, com filtros por tipo, status e classificação;</li>
+    <li>Criar e editar Conteúdos de qualquer tipo (<strong>RF
+      22.2</strong>), incluindo imagem de capa;</li>
+    <li>Salvar como rascunho, agendar publicação, publicar e arquivar
+      (<strong>RF 22.4</strong>);</li>
+    <li>Marcar ou desmarcar um Conteúdo como "em destaque";</li>
+    <li>Classificar um Conteúdo como Igreja Perseguida
+      (<code>isPersecutedChurch</code>), conforme <strong>RF 23</strong>;</li>
+    <li>Retirar do ar imediatamente e expurgar um Conteúdo classificado
+      como Igreja Perseguida (<strong>RF 23.4</strong>).</li>
+  </ul>
+  <h4><strong>18.9 Gerenciamento da Página Inicial (RF 18.9)</strong></h4>
+  <p>O painel administrativo deve possuir uma aba "Página Inicial" na
+    qual o administrador ou o avaliador pode criar, editar, ativar,
+    desativar, excluir e reordenar as seções da Página Inicial
+    (<strong>RF 24</strong>), sem necessidade de alteração de código ou
+    novo deploy. Na seção "Conteúdos em Destaque", deve ser possível
+    escolher quais Conteúdos aparecem e em que ordem.</p>
+  <h4><strong>18.10 Visão Geral e Indicadores (RF 18.10)</strong></h4>
+  <p>O painel administrativo deve possuir uma aba "Visão Geral",
+    exibida ao administrador e ao avaliador, com cartões de
+    indicadores. Cada cartão apresenta:</p>
+  <ul>
+    <li>O total atual do indicador;</li>
+    <li>A variação percentual dos <strong>últimos 30 dias</strong> em
+      relação aos <strong>30 dias anteriores</strong>;</li>
+    <li>Um gráfico de tendência (sparkline) dos últimos 30 dias.</li>
+  </ul>
+  <p>Indicadores obrigatórios:</p>
+  <ul>
+    <li>Usuários ativos;</li>
+    <li>Missionários cadastrados;</li>
+    <li>Conteúdos publicados;</li>
+    <li>Campanhas ativas (publicadas e dentro do período);</li>
+    <li>Marcações "Estou orando" em Pedidos de Oração (<strong>RF
+      22.6.3</strong>).</li>
+  </ul>
+  <p>A aba deve exibir também as atividades recentes, a partir do
+    Histórico de Alterações (<strong>RF 18.11</strong>).</p>
+  <figure>
+    <img src="img/PainelAdministrativoVisaoGeral.webp"
+      alt="Mockup da Visão Geral do Painel Administrativo com cartões de indicadores, conteúdos em destaque e atividades recentes">
+    <figcaption>Figura 18.10: Mockup de referência da Visão Geral do
+      Painel Administrativo (documento de visão do Mission App). Itens do
+      mockup não especificados neste documento (por exemplo, o módulo
+      "Reconhecimento" e a "Dica do dia") não fazem parte do escopo
+      atual.</figcaption>
+  </figure>
+  <h4><strong>18.11 Histórico de Alterações (RF 18.11)</strong></h4>
+  <p>O painel administrativo deve possuir uma aba "Histórico de
+    Alterações", acessível ao administrador e ao avaliador, que exibe o
+    registro de autoria das ações administrativas (<strong>RF
+    20.7</strong>) em ordem cronológica decrescente, com:</p>
+  <ul>
+    <li>Paginação;</li>
+    <li>Filtros por período, autor da ação, tipo de ação e tipo de
+      entidade (Missionário, Campanha, Persona, Conteúdo, Organização,
+      Seção da Página Inicial, Conta suspensa).</li>
+  </ul>
+  <p>O histórico é somente leitura: nenhuma entrada pode ser editada ou
+    excluída pela interface.</p>
   <h3 id="rf-19"><strong>19. Histórico de Campanhas</strong></h3>
   <h4><strong>19.1 Registro Histórico de Campanhas (RF 19.1)</strong></h4>
   <p>O sistema deve manter um histórico consultável das campanhas, armazenando apenas dados textuais (string) e datas relacionadas ao ciclo de vida da campanha. Este histórico deve contemplar, no mínimo, os seguintes itens:</p>
@@ -1548,7 +1801,15 @@
     <li>A campanha, com suas datas inclusive de início e término;</li>
     <li>Os Projetos de Impacto associados à campanha;</li>
     <li>Os missionários associados a cada Projeto de Impacto vinculado.</li>
+    <li>O tipo da campanha (Default ou Igreja Perseguida);</li>
+    <li>O nome da Agência Missionária vinculada (quando houver);</li>
+    <li>Para Campanhas da Igreja Perseguida: o nome narrativo de cada
+      Persona, sem biografia, imagem ou qualquer outro dado da Persona.</li>
   </ul>
+  <p>O histórico nunca armazena a identidade real de pessoas
+    representadas por Personas (<strong>RF 21.4.3</strong>). Após um
+    expurgo (<strong>RF 21.6</strong>), o histórico mantém apenas o nome
+    narrativo e as datas.</p>
   <h4><strong>19.2 Restrição de Armazenamento (RF 19.2)</strong></h4>
   <p>O histórico de campanhas não deve armazenar imagens, banners, capas, selos ou qualquer outro arquivo binário. Toda a persistência desse histórico deve ser limitada a informações textuais e datas, garantindo um registro leve, auditável e consistente com a rastreabilidade das campanhas.</p>
   <h4><strong>19.3 Consulta do Histórico (RF 19.3)</strong></h4>
@@ -1605,7 +1866,18 @@
   <h5><strong>20.5.2 Gerenciamento de Campanhas (RF 20.5.2)</strong></h5>
   <p>O Avaliador deve poder criar, editar, publicar, arquivar, excluir
     e duplicar campanhas, além de associar Projetos de Impacto e
-    ordenar os destaques, conforme <strong>RF 18.4</strong>.</p>
+    ordenar os destaques, conforme <strong>RF 18.4</strong>. Isso inclui
+    as Campanhas da Igreja Perseguida, suas Personas, a marcação de
+    Campanha em Destaque e a retirada emergencial e expurgo
+    (<strong>RF 21</strong>).</p>
+  <h5><strong>20.5.4 Conteúdos, Página Inicial, Organizações, Indicadores
+      e Histórico (RF 20.5.4)</strong></h5>
+  <p>O Avaliador deve poder exercer as mesmas funções do Administrador
+    nas abas Conteúdos (<strong>RF 18.8</strong>), Página Inicial
+    (<strong>RF 18.9</strong>), Organizações (<strong>RF 18.7</strong>),
+    Visão Geral e Indicadores (<strong>RF 18.10</strong>) e Histórico de
+    Alterações (<strong>RF 18.11</strong>), inclusive sobre informações
+    da Igreja Perseguida.</p>
   <h5><strong>20.5.3 Gerenciamento de Denúncias e Reativação (RF
       20.5.3)</strong></h5>
   <p>O Avaliador deve poder consultar a aba de denunciados, avaliar
@@ -1625,12 +1897,335 @@
   <h4><strong>20.7 Registro de Autoria das Ações (RF 20.7)</strong></h4>
   <p>O sistema deve registrar qual conta/usuário (Administrador ou
     usuário com cargo de Avaliador) executou cada aprovação de
-    missionário, cada reativação de conta suspensa e cada operação sobre
-    campanhas, armazenando a identificação do usuário, a data e a hora da
-    ação. Este registro deve permanecer inalterado e auditável mesmo em
+    missionário, cada reativação de conta suspensa, cada operação sobre
+    campanhas e Personas (inclusive retirada do ar e expurgo), cada
+    operação sobre Conteúdos, Organizações (inclusive concessão e remoção
+    do status de Agência Parceira Verificada) e seções da Página Inicial,
+    armazenando a identificação do usuário, a data e a hora da ação, o
+    tipo de ação e a entidade afetada. O registro não deve copiar o
+    conteúdo de biografias, histórias ou imagens; assim, um expurgo não
+    deixa cópia do conteúdo expurgado no histórico. O registro pode ser
+    consultado na aba Histórico de Alterações (<strong>RF
+    18.11</strong>). Este registro deve permanecer inalterado e auditável mesmo em
     caso de eventual revogação posterior do cargo de Avaliador, em
     estrita conformidade com o <strong>NF 4.5 (Traçabilidade –
       LGPD)</strong>.</p>
+  <h3 id="rf-21"><strong>21. Campanhas da Igreja Perseguida e
+      Personas</strong></h3>
+  <h4><strong>21.1 Definição (RF 21.1)</strong></h4>
+  <p>O sistema deve suportar Campanhas do tipo <strong>Igreja
+    Perseguida</strong>, destinadas a conscientizar e mobilizar pessoas
+    em favor de cristãos que vivem em países onde o Evangelho é
+    perseguido. Elas são um tipo de Campanha (<strong>RF 13.7</strong>)
+    e seguem todas as regras do <strong>RF 13</strong>, exceto onde este
+    requisito dispõe de forma diferente. Somente o administrador ou o
+    avaliador pode criá-las e gerenciá-las (<strong>RF 18.4</strong>).</p>
+  <p>Princípio orientador: <strong>a segurança das pessoas está acima
+    da visibilidade do conteúdo.</strong></p>
+  <h4><strong>21.2 Vínculo Obrigatório com Agência Missionária (RF
+      21.2)</strong></h4>
+  <ul>
+    <li>Uma Campanha da Igreja Perseguida <strong>só pode existir</strong>
+      se estiver associada a exatamente uma Agência Missionária com o
+      status "Agência Parceira Verificada" (<strong>RF 25.2</strong>). O
+      vínculo é exigido para salvar (inclusive como rascunho) e para
+      publicar.</li>
+    <li>A agência é a fonte das histórias apresentadas: ela as repassa
+      ao administrador ou ao avaliador fora da plataforma, e estes as
+      cadastram como Personas. A agência não possui login nem acesso à
+      plataforma.</li>
+    <li>Caso a agência vinculada perca o status de verificada, a campanha
+      não pode ser publicada nem republicada até que outra Agência
+      Parceira Verificada seja vinculada.</li>
+  </ul>
+  <h4><strong>21.3 Campos e Restrições (RF 21.3)</strong></h4>
+  <ul>
+    <li>Exige todos os campos obrigatórios do <strong>RF 13.1</strong>,
+      inclusive Data de Início e Data de Término (término posterior ao
+      início).</li>
+    <li>O Link de redirecionamento deve apontar para o canal de doação
+      da Agência Missionária vinculada. A plataforma não registra valores
+      nem contribuições (<strong>RF 13.1</strong>).</li>
+    <li>Campo opcional <strong>"País ou Região"</strong> em texto livre,
+      com nível máximo de detalhe de país (por exemplo, "Norte da África"
+      ou "Nigéria"). Cidades, bairros, endereços ou coordenadas não são
+      permitidos.</li>
+    <li>Não pode ter Projetos de Impacto nem missionários associados.
+      A campanha exibe apenas a agência, as Personas e o link externo de
+      doação da agência.</li>
+  </ul>
+  <h4><strong>21.4 Personas (RF 21.4)</strong></h4>
+  <p>Personas são usadas para apresentar histórias e contextualizar as
+    necessidades que motivam a mobilização.</p>
+  <h5><strong>21.4.1 Regras Gerais (RF 21.4.1)</strong></h5>
+  <ul>
+    <li>O recurso de Personas é liberado <strong>somente</strong> para
+      Campanhas do tipo Igreja Perseguida; campanhas de outros tipos não
+      podem ter Personas.</li>
+    <li>Uma Campanha da Igreja Perseguida pode ter
+      <strong>zero ou mais</strong> Personas, sem limite máximo.</li>
+    <li>Personas são criadas exclusivamente dentro de cada campanha e
+      pertencem somente a ela. Não são usuários, missionários cadastrados
+      nem perfis permanentes, e não possuem página própria.</li>
+    <li>Ao encerrar ou arquivar a campanha, a Persona permanece vinculada
+      ao seu histórico, sem se transformar em perfil independente.</li>
+  </ul>
+  <h5><strong>21.4.2 Campos da Persona (RF 21.4.2)</strong></h5>
+  <ul>
+    <li>Nome utilizado na narrativa (Obrigatório);</li>
+    <li>História e biografia (Obrigatório);</li>
+    <li>Imagem (Opcional), com indicação obrigatória de origem quando
+      enviada: <strong>"Ilustrativa"</strong> ou <strong>"Autorizada pela
+      agência"</strong>;</li>
+    <li>País ou Região (Opcional), em texto livre, com nível máximo de
+      detalhe de país;</li>
+    <li>Tipo de representação (Obrigatório): <strong>pessoa real com
+      identidade protegida</strong> ou <strong>representação
+      narrativa</strong> (<code>isFictional</code>).</li>
+  </ul>
+  <h5><strong>21.4.3 Proteção de Identidade (RF 21.4.3)</strong></h5>
+  <ul>
+    <li>A plataforma <strong>nunca</strong> armazena a identidade real da
+      pessoa representada por uma Persona (nome civil, documentos,
+      contatos, endereço, localização precisa ou qualquer dado que permita
+      identificá-la). A identidade real permanece exclusivamente sob a
+      guarda da agência, fora da plataforma.</li>
+    <li>Não deve existir nenhum campo, anexo ou registro técnico (logs,
+      histórico, metadados de imagem) que contenha a identidade real.</li>
+    <li>As regras técnicas de proteção estão descritas no
+      <strong>NF 1.5</strong>.</li>
+  </ul>
+  <h5><strong>21.4.4 Exibição da Persona (RF 21.4.4)</strong></h5>
+  <ul>
+    <li>As Personas são exibidas somente na página da sua campanha
+      (<strong>RF 13.3</strong>), em cards com nome narrativo, imagem
+      (quando houver), País ou Região (quando houver) e a história.</li>
+    <li>Cada Persona deve exibir um rótulo visível:
+      <strong>"Identidade protegida"</strong> (pessoa real) ou
+      <strong>"Representação narrativa"</strong> (fictícia).</li>
+    <li>Imagens ilustrativas devem exibir a legenda "Imagem
+      ilustrativa".</li>
+    <li>O nome narrativo das Personas de campanhas publicadas é
+      pesquisável pela busca global (<strong>RF 7.2</strong>), levando à
+      página da campanha.</li>
+  </ul>
+  <h4><strong>21.5 Exibição da Campanha (RF 21.5)</strong></h4>
+  <p>Uma Campanha da Igreja Perseguida publicada é pública e
+    compartilhável como as demais (<strong>RF 13.5</strong> e
+    <strong>RF 13.6</strong>) e é exibida:</p>
+  <ul>
+    <li>Na Área da Igreja Perseguida (<strong>RF 23</strong>);</li>
+    <li>Na Página de Campanhas (<strong>RF 13.8</strong>);</li>
+    <li>Na seção "Campanhas" da Página Inicial (<strong>RF
+      24</strong>);</li>
+    <li>Em sua página própria (<strong>RF 13.3</strong>).</li>
+  </ul>
+  <p>Ela <strong>não</strong> é exibida na Aba de Exploração de
+    Projetos de Impacto (<strong>RF 13.4.1</strong>).</p>
+  <h4><strong>21.6 Retirada Emergencial e Expurgo (RF 21.6)</strong></h4>
+  <p>Quando uma história puder colocar alguém em risco, o administrador
+    ou o avaliador deve poder agir imediatamente:</p>
+  <ul>
+    <li><strong>Retirar do ar:</strong> uma Campanha da Igreja
+      Perseguida inteira ou uma Persona específica deixa de ser exibida
+      em qualquer interface pública, busca, Página Inicial e
+      compartilhamentos imediatamente, a partir de qualquer status.</li>
+    <li><strong>Expurgar:</strong> exclusão permanente e irreversível da
+      história/biografia e da imagem da Persona (ou de todas as Personas e
+      imagens da campanha). Após o expurgo, permanecem apenas o nome
+      narrativo e as datas, para fins de histórico (<strong>RF
+      19</strong>).</li>
+    <li>Ambas as ações exigem confirmação em janela modal e são
+      registradas no Histórico de Alterações (<strong>RF 20.7</strong> e
+      <strong>RF 18.11</strong>), sem que o conteúdo expurgado seja
+      copiado para o registro.</li>
+  </ul>
+
+  <h3 id="rf-22"><strong>22. Conteúdos</strong></h3>
+  <h4><strong>22.1 Entidade Central de Conteúdo (RF 22.1)</strong></h4>
+  <p>Todos os conteúdos editoriais da plataforma devem utilizar uma
+    única entidade central, <code>Content</code>, evitando módulos
+    independentes por formato. Conteúdos são distintos das Postagens dos
+    missionários (<strong>RF 8</strong>) e são criados e publicados
+    <strong>exclusivamente</strong> pelo administrador ou pelo avaliador
+    (<strong>RF 18.8</strong>).</p>
+  <p>Estrutura de referência:</p>
+  <pre><code>Content {
+  id, title, description, body, type, status, coverImage, authorId,
+  isPersecutedChurch: boolean, isFeatured: boolean,
+  externalUrl, eventDate, eventEndDate, organizationName,
+  location, publishAt, publishedAt, archivedAt
+}</code></pre>
+  <p>Os campos específicos são preenchidos conforme o tipo de
+    conteúdo.</p>
+  <h4><strong>22.2 Tipos de Conteúdo (RF 22.2)</strong></h4>
+  <ul>
+    <li><strong>ARTICLE</strong> — Artigos e textos (texto, autor e
+      imagem);</li>
+    <li><strong>VIDEO</strong> — Vídeos por <strong>link externo</strong>
+      (YouTube ou outra plataforma de vídeo), com descrição; não há upload
+      de arquivos de vídeo;</li>
+    <li><strong>MATERIAL</strong> — Materiais educativos por
+      <strong>link externo</strong> (por exemplo, arquivo hospedado em
+      serviço de terceiros), com formato e descrição; não há upload de
+      arquivos;</li>
+    <li><strong>EVENT</strong> — Divulgação de eventos externos (link
+      externo, organização responsável, data/horário de início e de
+      término);</li>
+    <li><strong>TRAINING</strong> — Divulgação de treinamentos externos
+      (link externo, organização responsável, datas quando
+      aplicável);</li>
+    <li><strong>LETTER</strong> — Cartas e testemunhos;</li>
+    <li><strong>REPORT</strong> — Relatórios e atualizações (texto,
+      imagens e informações de contexto);</li>
+    <li><strong>PRAYER_REQUEST</strong> — Pedidos de oração.</li>
+  </ul>
+  <h4><strong>22.3 Visibilidade (RF 22.3)</strong></h4>
+  <p>Todo Conteúdo publicado é público (inclusive para visitantes,
+    conforme <strong>RF 1.4</strong>). Não há conteúdo restrito.</p>
+  <h4><strong>22.4 Ciclo de Vida e Destaque (RF 22.4)</strong></h4>
+  <ul>
+    <li>Status: <strong>Rascunho</strong>, <strong>Agendado</strong>
+      (publicação automática na data/hora definida),
+      <strong>Publicado</strong> e <strong>Arquivado</strong>. Conteúdos
+      classificados como Igreja Perseguida também podem estar
+      <strong>Retirados do ar</strong> (<strong>RF 23.4</strong>).</li>
+    <li>Somente Conteúdos publicados são exibidos aos usuários.</li>
+    <li>O administrador ou o avaliador pode marcar Conteúdos como "em
+      destaque" para a seção correspondente da Página Inicial (<strong>RF
+      24</strong>).</li>
+  </ul>
+  <h4><strong>22.5 Eventos e Treinamentos Externos (RF 22.5)</strong></h4>
+  <ul>
+    <li>A plataforma não oferece ambiente próprio para cursos, aulas ou
+      eventos: inscrição, pagamento, realização e gerenciamento acontecem
+      fora do Mission App, no link externo informado.</li>
+    <li>Conteúdos dos tipos EVENT e TRAINING com data são
+      <strong>arquivados automaticamente</strong> quando a data de término
+      (ou, na sua ausência, a data de início) já passou, deixando de
+      aparecer nas listagens e na Página Inicial.</li>
+  </ul>
+  <h4><strong>22.6 Interações (RF 22.6)</strong></h4>
+  <h5><strong>22.6.1 Curtidas (RF 22.6.1)</strong></h5>
+  <p>Usuários autenticados podem curtir e descurtir Conteúdos
+    publicados. Visitantes que tentarem curtir recebem o alerta de
+    cadastro (<strong>RF 1.4.1</strong>).</p>
+  <h5><strong>22.6.2 Compartilhamento (RF 22.6.2)</strong></h5>
+  <p>Todo Conteúdo publicado possui URL própria e botão de
+    compartilhamento, disponível para qualquer pessoa. Conteúdos
+    <strong>não</strong> possuem comentários.</p>
+  <h5><strong>22.6.3 "Estou orando" (RF 22.6.3)</strong></h5>
+  <ul>
+    <li>Em Conteúdos do tipo PRAYER_REQUEST, usuários autenticados podem
+      marcar e desmarcar "Estou orando".</li>
+    <li>O total de pessoas orando é exibido publicamente no Pedido de
+      Oração.</li>
+    <li>A identidade de quem marcou "Estou orando" nunca é
+      exibida.</li>
+  </ul>
+  <h4><strong>22.7 Área de Conteúdos (RF 22.7)</strong></h4>
+  <p>O sistema deve possuir uma Área de Conteúdos (acessível pela NavBar,
+    <strong>RF 6.2.6</strong>) com listagem paginada dos Conteúdos
+    publicados e filtro por tipo (<strong>RF 22.2</strong>). Não há
+    categorias além do tipo e da classificação Igreja Perseguida.</p>
+
+  <h3 id="rf-23"><strong>23. Área da Igreja Perseguida</strong></h3>
+  <h4><strong>23.1 Página Dedicada (RF 23.1)</strong></h4>
+  <p>O sistema deve possuir uma área dedicada à Igreja Perseguida
+    (acessível pela NavBar, <strong>RF 6.2.7</strong>) com o objetivo de
+    conscientizar, informar e mobilizar por meio de histórias, cartas,
+    relatórios e pedidos de oração. A área não é uma rede social
+    independente nem possui sistema próprio de conteúdos.</p>
+  <p>A área reúne:</p>
+  <ul>
+    <li>Conteúdos publicados com a classificação Igreja Perseguida
+      (artigos, cartas, relatórios, testemunhos, pedidos de oração e
+      atualizações de situações), com filtro por tipo;</li>
+    <li>Campanhas da Igreja Perseguida publicadas (<strong>RF
+      21</strong>).</li>
+  </ul>
+  <h4><strong>23.2 Classificação de Conteúdos (RF 23.2)</strong></h4>
+  <p>Conteúdos relacionados à Igreja Perseguida utilizam a mesma
+    entidade <code>Content</code> (<strong>RF 22</strong>), identificados
+    pela flag <code>isPersecutedChurch</code>. Quando ativada, o Conteúdo
+    aparece na Área da Igreja Perseguida (além da Área de Conteúdos).
+    Não há entidade específica nem duplicação da estrutura de
+    conteúdos.</p>
+  <h4><strong>23.3 Proteção de Identidades nos Conteúdos (RF
+      23.3)</strong></h4>
+  <p>Conteúdos classificados como Igreja Perseguida seguem as mesmas
+    regras das Personas (<strong>RF 21.4.3</strong> e <strong>NF
+    1.5</strong>):</p>
+  <ul>
+    <li>A identidade real de pessoas perseguidas nunca é armazenada; a
+      autoria de cartas e testemunhos é exibida apenas como anonimizada
+      ou por nome narrativo;</li>
+    <li>Localização com nível máximo de detalhe de país, em texto
+      livre;</li>
+    <li>Imagens apenas ilustrativas ou autorizadas pela agência, com a
+      origem indicada.</li>
+  </ul>
+  <p>A publicação segue o mesmo fluxo dos demais Conteúdos, sem etapa
+    adicional de revisão de segurança.</p>
+  <h4><strong>23.4 Retirada Emergencial e Expurgo (RF 23.4)</strong></h4>
+  <p>O administrador ou o avaliador pode retirar do ar imediatamente e
+    expurgar um Conteúdo classificado como Igreja Perseguida, com as
+    mesmas regras do <strong>RF 21.6</strong>: após o expurgo, restam
+    apenas o título, o tipo e as datas.</p>
+
+  <h3 id="rf-24"><strong>24. Página Inicial Administrável</strong></h3>
+  <h4><strong>24.1 Seções Configuráveis (RF 24.1)</strong></h4>
+  <p>A Página Inicial deve ser montada a partir de seções configuradas
+    no painel administrativo (<strong>RF 18.9</strong>), sem depender de
+    conteúdos fixos no código. A mesma configuração vale para visitantes
+    e usuários autenticados.</p>
+  <pre><code>HomeSection { id, type, title, position, isActive, configuration }</code></pre>
+  <h4><strong>24.2 Tipos de Seção (RF 24.2)</strong></h4>
+  <ul>
+    <li><strong>FEATURED_CONTENT</strong> — Conteúdos em destaque,
+      escolhidos e ordenados pelo administrador ou avaliador;</li>
+    <li><strong>LATEST_ARTICLES</strong> — Últimos artigos;</li>
+    <li><strong>VIDEOS</strong> — Vídeos recomendados;</li>
+    <li><strong>MATERIALS</strong> — Materiais educativos;</li>
+    <li><strong>EXTERNAL_EVENTS</strong> — Eventos divulgados;</li>
+    <li><strong>EXTERNAL_TRAININGS</strong> — Treinamentos
+      divulgados;</li>
+    <li><strong>CAMPAIGNS</strong> — Campanhas publicadas (de todos os
+      tipos), com link "Ver todas" para a Página de Campanhas (<strong>RF
+      13.8</strong>);</li>
+    <li><strong>LATEST_POSTS</strong> — Últimas postagens.</li>
+  </ul>
+  <h4><strong>24.3 Feed como Seção (RF 24.3)</strong></h4>
+  <p>Para o usuário autenticado, a seção LATEST_POSTS exibe o seu feed
+    principal (postagens dos missionários que segue). Para o visitante, a
+    seção exibe as postagens públicas mais recentes.</p>
+
+  <h3 id="rf-25"><strong>25. Agências Missionárias e
+      Organizações</strong></h3>
+  <h4><strong>25.1 Organizações (RF 25.1)</strong></h4>
+  <p>Agências Missionárias e Comunidades de Fé são
+    <strong>Organizações</strong> (<code>Organization</code>), cadastradas
+    pelo fluxo do <strong>RF 3.1.2</strong> ou editadas no painel
+    (<strong>RF 18.7</strong>). Organizações são registros:
+    <strong>não</strong> possuem login, conta nem acesso à
+    plataforma.</p>
+  <h4><strong>25.2 Agência Parceira Verificada (RF 25.2)</strong></h4>
+  <ul>
+    <li>Toda agência nasce com status "Não verificada".</li>
+    <li>Somente o administrador ou o avaliador pode conceder ou remover o
+      status <strong>"Agência Parceira Verificada"</strong>.</li>
+    <li>Somente Agências Parceiras Verificadas podem ser vinculadas a
+      campanhas, seja de forma obrigatória (Igreja Perseguida, <strong>RF
+      21.2</strong>) ou opcional (Default, <strong>RF 13.1</strong>).</li>
+  </ul>
+  <h4><strong>25.3 Exibição (RF 25.3)</strong></h4>
+  <p>A página da campanha exibe o nome e o website da agência vinculada
+    (<strong>RF 13.3</strong>).</p>
+  <h4><strong>25.4 Associação de Missionários (RF 25.4)</strong></h4>
+  <p>Além da escolha feita pelo próprio missionário no cadastro
+    (<strong>RF 3.1</strong>), o administrador ou o avaliador pode
+    alterar a Agência Missionária à qual um missionário está vinculado
+    (<strong>RF 18.7</strong>).</p>
   <h2>🔒 Requisitos Não Funcionais por Categoria</h2>
   <h3 id="rnf-1"><strong>1. Segurança (NF.1)</strong></h3>
   <h4 id="rnf-1-1"><strong>1.1 Criptografia de Dados Sensíveis (NF
@@ -1655,6 +2250,9 @@
     <li>Tratar adequadamente dados pessoais sensíveis, como informações
       de religião (considerado dado sensível pela LGPD) e dados
       financeiros.</li>
+    <li>Não coletar nem armazenar a identidade real de pessoas
+      representadas em Personas ou em Conteúdos da Igreja Perseguida,
+      conforme <strong>NF 1.5</strong>.</li>
   </ul>
   <h4 id="rnf-1-3"><strong>1.3 Proteção contra Ataques de Força Bruta (NF
       1.3)</strong></h4>
@@ -1675,6 +2273,34 @@
       superior).</li>
     <li>Certificados SSL/TLS válidos e atualizados em todos os
       ambientes de produção.</li>
+  </ul>
+  <h4 id="rnf-1-5"><strong>1.5 Proteção de Identidades da Igreja Perseguida
+      (NF 1.5)</strong></h4>
+  <p>Para Personas (<strong>RF 21.4</strong>) e Conteúdos classificados
+    como Igreja Perseguida (<strong>RF 23</strong>), o sistema deve
+    garantir:</p>
+  <ul>
+    <li><strong>Minimização de dados:</strong> o modelo de dados não
+      possui campos para identidade real (nome civil, documentos,
+      contatos, endereço ou coordenadas) dessas pessoas.</li>
+    <li><strong>Remoção de metadados:</strong> toda imagem enviada deve
+      ter metadados EXIF/XMP/IPTC (inclusive geolocalização GPS, modelo
+      de câmera e datas) removidos no servidor antes de ser armazenada ou
+      servida.</li>
+    <li><strong>Expurgo efetivo:</strong> o expurgo (<strong>RF
+      21.6</strong> e <strong>RF 23.4</strong>) remove de forma
+      permanente o texto e os arquivos de imagem do banco de dados e do
+      armazenamento de arquivos, e invalida imediatamente caches e CDN
+      (<strong>NF 2.4</strong>), de forma atômica (<strong>NF
+      5.2</strong>).</li>
+    <li><strong>Retirada imediata:</strong> a retirada do ar deve
+      refletir em todas as interfaces públicas, na busca e nos caches em
+      até 1 minuto.</li>
+    <li><strong>Logs sem conteúdo sensível:</strong> logs de aplicação,
+      monitoramento de erros (<strong>NF 4.3</strong>) e o Histórico de
+      Alterações (<strong>RF 20.7</strong>) não devem registrar biografias,
+      histórias ou imagens de Personas e Conteúdos da Igreja
+      Perseguida.</li>
   </ul>
   <hr>
   <h3 id="rnf-2"><strong>2. Desempenho (NF.2)</strong></h3>
@@ -1717,6 +2343,12 @@
     <li>Armazenamento em cache de contadores de Seguidores/Likes.</li>
     <li>Armazenamento em cache de resultados da curadoria de
       projetos.</li>
+    <li>Armazenamento em cache das seções da Página Inicial
+      (<strong>RF 24</strong>), invalidado a cada alteração feita no
+      painel.</li>
+    <li>Toda retirada do ar ou expurgo (<strong>RF 21.6</strong> e
+      <strong>RF 23.4</strong>) deve invalidar imediatamente as entradas
+      de cache afetadas (<strong>NF 1.5</strong>).</li>
   </ul>
   <h4 id="rnf-2-5"><strong>2.5 Escalabilidade (NF 2.5)</strong></h4>
   <p>O sistema deve ser capaz de suportar picos de acesso sem
@@ -1750,6 +2382,65 @@
     <li>Novas <em>features</em> (como comentários futuros e gateway de
       pagamento nativo) devem ser acopladas sem refatoração profunda do
       núcleo.</li>
+    <li>Priorizar o reaproveitamento de estruturas e evitar módulos
+      independentes quando não houver necessidade.</li>
+  </ul>
+  <p>Entidades principais do domínio:</p>
+  <ul>
+    <li><code>User</code> — usuários da plataforma (apoiadores,
+      missionários, administradores; cargo de Avaliador como role);</li>
+    <li><code>Organization</code> — agências missionárias e comunidades
+      de fé, com status de verificação (<strong>RF 25</strong>);</li>
+    <li><code>Missionary</code> — dados e atuação missionária;</li>
+    <li><code>Project</code> — Projetos de Impacto (<strong>RF
+      9</strong>);</li>
+    <li><code>Post</code> — postagens dos missionários (<strong>RF
+      8</strong>);</li>
+    <li><code>Content</code> — entidade central de publicação e
+      divulgação: artigos, vídeos, materiais, eventos, treinamentos,
+      cartas, relatórios e pedidos de oração (<strong>RF 22</strong>);</li>
+    <li><code>Campaign</code> e subclasses — campanhas de mobilização
+      (<strong>RF 13.7</strong>);</li>
+    <li><code>CampaignPersona</code> — personas vinculadas exclusivamente
+      às Campanhas da Igreja Perseguida (<strong>RF 21.4</strong>);</li>
+    <li><code>HomeSection</code> — organização da Página Inicial
+      (<strong>RF 24</strong>);</li>
+    <li><code>AuditLog</code> — registro de autoria das ações
+      administrativas (<strong>RF 20.7</strong>).</li>
+  </ul>
+  <p>Decisões de arquitetura:</p>
+  <ul>
+    <li><code>Content</code> é a entidade central de publicação; "Igreja
+      Perseguida" é uma classificação de conteúdo
+      (<code>isPersecutedChurch</code>) e um tipo de campanha, e não um
+      módulo independente.</li>
+    <li>Personas são exclusivas das Campanhas da Igreja Perseguida, e uma
+      Campanha da Igreja Perseguida só existe associada a uma Agência
+      Parceira Verificada; essas regras são garantidas pela
+      <code>CampanhaFactory</code> (<strong>RF 13.7</strong>).</li>
+    <li>Eventos e treinamentos são divulgados por links externos, sem
+      módulos internos de execução; vídeos e materiais também são links
+      externos (sem armazenamento de arquivos).</li>
+    <li>A Página Inicial é dinâmica e administrável.</li>
+    <li>Não há permissões administrativas por área: Administrador e
+      Avaliador acessam todas as abas operacionais (<strong>RF
+      17.3</strong>).</li>
+  </ul>
+  <p>Funcionalidades futuras (a arquitetura não deve impedir sua
+    inclusão, mas elas não fazem parte do escopo atual):</p>
+  <ul>
+    <li>Módulo de descoberta por País, Região e Povo
+      (<code>Country</code>, <code>Region</code>,
+      <code>PeopleGroup</code>), com páginas como "Explorar Moçambique" e
+      o atalho "Explorar" na NavBar; os campos "País ou Região" em texto
+      livre passarão a referenciar esse catálogo;</li>
+    <li>Arrecadação acompanhada pela plataforma (meta financeira, valores
+      arrecadados, histórico de contribuições) e doações processadas na
+      plataforma;</li>
+    <li>Upload e hospedagem de vídeos e de arquivos de materiais;</li>
+    <li>Acesso de agências missionárias à plataforma (login próprio);</li>
+    <li>Necessidades missionárias, oportunidades de voluntariado, viagens
+      missionárias e viagens de cuidado.</li>
   </ul>
   <h4 id="rnf-4-2"><strong>4.2 Documentação da API (NF 4.2)</strong></h4>
   <p>Caso o front-end seja separado do back-end, a API deve ser
