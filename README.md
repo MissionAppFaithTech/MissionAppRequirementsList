@@ -2,7 +2,7 @@
 
 Este repositório centraliza a documentação de especificação de requisitos funcionais e não funcionais para o **Mission App**, uma plataforma dedicada a conscientizar igrejas e apoiar o trabalho missionário ao redor do mundo.
 
-O documento principal está disponível no site publicado em [Mission App Requirements List](https://missionappfaithtech.github.io/MissionAppRequirementsList/), que inclui o detalhamento completo de cada requisito, fluxos de uso e mockups visuais integrados (localizados na pasta `img/`).
+O documento principal está disponível no site publicado em [Mission App Requirements List](https://mission-app-requirements-list.vercel.app/), que inclui o detalhamento completo de cada requisito, fluxos de uso e mockups visuais integrados (localizados na pasta `public/img/`).
 
 ---
 
@@ -16,9 +16,35 @@ O documento principal está disponível no site publicado em [Mission App Requir
 
 ## 🛠️ Como Visualizar a Especificação
 
-Para ler o documento completo com todos os detalhes e imagens integradas:
-1. Acesse o site publicado em [Mission App Requirements List](https://missionappfaithtech.github.io/MissionAppRequirementsList/) em qualquer navegador web moderno.
-2. Utilize o **sumário lateral**, a **busca de requisitos** ou o botão **"Voltar ao topo"** para navegar rapidamente pelas seções.
+1. Acesse o site publicado em [Mission App Requirements List](https://mission-app-requirements-list.vercel.app/) em qualquer navegador moderno.
+2. Use o **sumário lateral**, a coluna **"Nesta seção"**, a **busca** (<kbd>Ctrl</kbd> + <kbd>K</kbd> ou <kbd>/</kbd>, procura no texto completo) e o botão **"Voltar ao topo"**.
+3. Todo subitem tem link próprio (ex.: `#rf-21-4-5`); o endereço antigo no GitHub Pages redireciona para o novo mantendo a âncora.
+
+---
+
+## 💻 Desenvolvimento
+
+App **Next.js 16 + React 19 + TypeScript**, com **MUI 9** e os mesmos tokens visuais do [MissionAppFrontend](https://github.com/MissionAppFaithTech/MissionAppFrontend) (tema claro e escuro).
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm test         # testes unitários (carregador do conteúdo e busca)
+pnpm test:e2e     # testes no navegador (Playwright + axe)
+pnpm typecheck
+pnpm build
+```
+
+Cada push na `main` publica na Vercel; cada PR ganha uma prévia.
+
+### ✍️ Como editar um requisito
+
+O texto fica em Markdown, um arquivo por requisito:
+
+- `content/rf/NN.md` — Requisitos Funcionais (RF 1–25)
+- `content/nf/NN.md` — Requisitos Não Funcionais (NF 1–6)
+
+Cada arquivo começa com `number` e `title`; os subitens são títulos numerados (`## 21.4 Personas`, `### 21.4.5 Página da Persona`). O número do título gera o código (RF 21.4.5) e a âncora (`#rf-21-4-5`). Citações no texto como "RF 13.8", "NF 1.5" ou "Requisito 18.4" viram links automaticamente — e **o build falha se a citação apontar para um requisito que não existe**. Imagens ficam em `public/img/`.
 
 ---
 
@@ -26,25 +52,17 @@ Para ler o documento completo com todos os detalhes e imagens integradas:
 
 ```text
 MissionAppRequirementsList/
-|-- index.html
-|-- css/
-|   |-- base.css
-|   |-- layout.css
-|   |-- sidebar.css
-|   |-- content.css
-|   |-- components.css
-|   `-- responsive.css
-|-- js/
-|   |-- main.js
-|   |-- navigation.js
-|   |-- search.js
-|   `-- scroll-spy.js
-|-- img/
-|-- README.md
-`-- .github/workflows/pages.yml
+|-- content/              # requisitos em Markdown (rf/, nf/)
+|-- public/img/           # mockups
+|-- src/
+|   |-- app/              # layout e página única
+|   |-- components/       # shell, busca, títulos, figuras
+|   |-- lib/              # carregador do conteúdo, âncoras, busca, Markdown
+|   `-- theme/            # tema copiado do MissionAppFrontend
+|-- e2e/                  # testes Playwright
+|-- pages-redirect/       # página que o GitHub Pages serve para redirecionar à Vercel
+`-- .github/workflows/    # CI e redirecionamento do GitHub Pages
 ```
-
-O `index.html` concentra o conteúdo da especificação. Os estilos e comportamentos foram separados por responsabilidade para facilitar manutenção, responsividade e evolução da navegação.
 
 ---
 

@@ -1,0 +1,104 @@
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 2000;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-contrastText) !important;
+  font-weight: 600;
+}
+
+.kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--mui-palette-divider);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-align: center;
+  background: var(--mui-palette-background-paper);
+  color: var(--mui-palette-text-primary);
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* Prose of the requirements (rendered Markdown). */
+.prose {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--mui-palette-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose pre,
+.prose table {
+  margin: 0 0 1rem;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5rem;
+}
+
+.prose li + li,
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.35rem;
+}
+
+.prose code {
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--mui-palette-brandFill-light);
+}
+
+.prose pre {
+  padding: 1rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  background: var(--mui-palette-brandFill-light);
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose a[data-reference] {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid var(--mui-palette-divider);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
