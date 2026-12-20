@@ -6,6 +6,7 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import LinkIcon from '@mui/icons-material/Link';
 import CheckIcon from '@mui/icons-material/Check';
+import { SCROLL_MARGIN, goToAnchor } from '@/lib/navigation';
 
 type Props = { as: 'h3' | 'h4' | 'h5' | 'h6'; id: string; code: string; title: string };
 
@@ -33,7 +34,7 @@ export default function SectionHeading({ as, id, code, title }: Props) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      window.location.hash = id;
+      goToAnchor(id);
     }
   };
 
@@ -42,7 +43,7 @@ export default function SectionHeading({ as, id, code, title }: Props) {
       component={as}
       id={id}
       sx={{
-        scrollMarginTop: { xs: 80, md: 96 },
+        scrollMarginTop: SCROLL_MARGIN,
         mt: as === 'h3' ? { xs: 5, md: 7 } : { xs: 3.5, md: 4 },
         mb: 1.5,
         fontSize: SIZES[as],

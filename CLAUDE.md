@@ -20,6 +20,9 @@ pnpm test                # vitest: content loader + search (src/lib/*.test.ts)
 pnpm test:e2e            # Playwright (desktop 1440px + mobile 360px) incl. axe WCAG audit; builds and serves on :3100
 ```
 
+Pre-push gate: `pnpm typecheck`, `pnpm test`, `pnpm build` and `pnpm test:e2e` must all pass (the same checks CI
+runs). The project has no lint and no mutation testing by decision; do not add them without asking.
+
 ## Content
 
 - Requirements live in `content/rf/NN.md` and `content/nf/NN.md` (front matter `number`, `title`).
@@ -40,8 +43,12 @@ pnpm test:e2e            # Playwright (desktop 1440px + mobile 360px) incl. axe 
   snippet with the match marked).
 - `src/lib/markdown.tsx` — unified/remark pipeline rendering each requirement on the server (heading anchors,
   citation links, figures, focusable scroll regions).
+- `src/lib/navigation.ts` — the one owner of in-page navigation: header geometry (`HEADER_HEIGHT` <
+  `SCROLL_MARGIN` <= `ACTIVATION_OFFSET`, invariant unit-tested), `goToAnchor` (instant for long jumps, smooth for
+  short ones), `goToTop`, and interception of plain clicks on in-page links. Every jump goes through it; do not
+  hard-code these offsets elsewhere. `useActiveAnchor.ts` is scroll-spy only and reads `ACTIVATION_OFFSET` from it.
 - `src/components/DocShell.tsx` — header, sidebar/drawer, "Nesta seção" column, Ctrl+K and "/" shortcuts,
-  back-to-top, in-page hash navigation (`goToAnchor`: instant for long jumps, smooth for short ones).
+  back-to-top button; delegates every jump to `navigation.ts`.
 - `src/theme/` — copied from MissionAppFrontend (`theme.ts`, `AppThemeProvider.tsx`); keep it in sync with the
   Frontend rather than restyling locally. Follow the Frontend's mobile-first and WCAG 2.2 AA rules.
 
