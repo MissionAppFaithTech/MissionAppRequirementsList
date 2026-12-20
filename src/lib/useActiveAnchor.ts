@@ -1,9 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-
-/** Header height plus a little air: a section counts as "current" once its top passes this line. */
-const ACTIVATION_OFFSET = 120;
+import { ACTIVATION_OFFSET } from './navigation';
 
 /**
  * Scroll-spy: the last of `anchors` whose element top has scrolled above the activation line.
@@ -41,17 +39,4 @@ export function useActiveAnchor(anchors: string[]): string | null {
   }, [key]);
 
   return active;
-}
-
-/** Scrolls to an anchor, updates the URL hash and moves keyboard focus to it. */
-export function goToAnchor(anchor: string) {
-  const el = document.getElementById(anchor);
-  if (!el) return;
-  window.history.pushState(null, '', `#${anchor}`);
-  // Animate short hops only: a smooth scroll across tens of thousands of pixels just makes the reader wait.
-  const distance = Math.abs(el.getBoundingClientRect().top);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: !reduced && distance < window.innerHeight * 2 ? 'smooth' : 'auto' });
-  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
-  el.focus({ preventScroll: true });
 }

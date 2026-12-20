@@ -20,11 +20,11 @@ import ThemeToggle from './ThemeToggle';
 import SearchDialog from './SearchDialog';
 import type { NavGroup, NavItem } from './types';
 import type { SearchEntry } from '@/lib/search';
-import { goToAnchor, useActiveAnchor } from '@/lib/useActiveAnchor';
+import { useActiveAnchor } from '@/lib/useActiveAnchor';
+import { HEADER_HEIGHT, goToAnchor, goToTop, interceptInPageLinks } from '@/lib/navigation';
 
 const SIDEBAR_WIDTH = 300;
 const TOC_WIDTH = 248;
-const HEADER_HEIGHT = 64;
 
 type Props = { groups: NavGroup[]; index: SearchEntry[]; children: ReactNode };
 
@@ -160,22 +160,14 @@ export default function DocShell({ groups, index, children }: Props) {
         setSearchOpen(true);
       }
     };
-    const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('main a[href^="#"]');
-      const anchor = link?.getAttribute('href')?.slice(1);
-      if (!anchor || !document.getElementById(anchor)) return;
-      e.preventDefault();
-      goToAnchor(anchor);
-    };
     const onScroll = () => setShowTop(window.scrollY > 300);
     onScroll();
     window.addEventListener('keydown', onKey);
-    document.addEventListener('click', onClick);
+    const stopIntercepting = interceptInPageLinks();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.removeEventListener('click', onClick);
+      stopIntercepting();
       window.removeEventListener('scroll', onScroll);
     };
   }, []);
@@ -345,10 +337,7 @@ export default function DocShell({ groups, index, children }: Props) {
             color="primary"
             size="medium"
             aria-label="Voltar ao topo"
-            onClick={() => {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-              document.getElementById('main-content')?.focus({ preventScroll: true });
-            }}
+            onClick={() => goToTop('main-content')}
             sx={{ position: 'fixed', right: { xs: 16, md: 24 }, bottom: { xs: 16, md: 24 } }}
           >
             <KeyboardArrowUpIcon />

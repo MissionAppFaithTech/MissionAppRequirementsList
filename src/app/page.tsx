@@ -8,6 +8,7 @@ import type { NavGroup } from '@/components/types';
 import { flattenSections, loadRequirements, type Requirement } from '@/lib/requirements';
 import { buildSearchIndex } from '@/lib/search';
 import { renderMarkdown } from '@/lib/markdown';
+import { SCROLL_MARGIN } from '@/lib/navigation';
 
 const GROUPS = [
   { id: 'rf', label: 'Requisitos funcionais' },
@@ -35,7 +36,7 @@ export default function Page() {
 
   return (
     <DocShell groups={navGroups(requirements)} index={index}>
-      <Box component="header" id="top" sx={{ pt: { xs: 4, md: 6 }, pb: 2, scrollMarginTop: 80 }}>
+      <Box component="header" id="top" sx={{ pt: { xs: 4, md: 6 }, pb: 2, scrollMarginTop: SCROLL_MARGIN.xs }}>
         <Typography sx={{ color: 'accent.main', fontWeight: 700, fontSize: '0.8rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
           Mission App · FaithTech
         </Typography>
